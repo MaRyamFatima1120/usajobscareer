@@ -1,0 +1,244 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}{{ article.title }} | USAJobsCareer{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<div class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <nav class="flex items-center space-x-2 text-sm flex-wrap">
+            <a href="{% url 'website:homepage' %}"
+                class="text-text-secondary hover:text-primary transition-smooth">Home</a>
+            <span class="text-slate-400">→</span>
+            <a href="{% url 'website:career_advice' %}"
+                class="text-text-secondary hover:text-primary transition-smooth">Career Advice</a>
+            <span class="text-slate-400">→</span>
+            <a href="{% url 'website:category_articles' category.slug %}"
+                class="text-text-secondary hover:text-primary transition-smooth">{{ category.name }}</a>
+            <span class="text-slate-400">→</span>
+            <span class="text-primary-900 font-medium">{{ article.title|truncatewords:8 }}</span>
+        </nav>
+    </div>
+</div>
+
+<!-- Article Header -->
+<article class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Category Badge -->
+        <div class="mb-6">
+            <a href="{% url 'website:category_articles' category.slug %}"
+                class="inline-block bg-primary-100 text-primary px-4 py-2 rounded-full text-sm font-medium hover:bg-primary-200 transition-smooth">
+                {{ category.name }}
+            </a>
+        </div>
+
+        <!-- Article Title -->
+        <h1 class="text-4xl md:text-5xl font-headline font-bold text-primary-900 mb-6 leading-tight">
+            {{ article.title }}
+        </h1>
+
+        <!-- Article Meta -->
+        <div class="flex items-center gap-6 mb-8 pb-8 border-b border-slate-200">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary font-semibold">
+                    {{ article.author|slice:":1" }}
+                </div>
+                <div>
+                    <p class="font-medium text-primary-900">{{ article.author }}</p>
+                    <p class="text-sm text-text-secondary">Career Expert</p>
+                </div>
+            </div>
+            <div class="text-sm text-text-secondary">
+                <p>{{ article.date }}</p>
+                <p>{{ article.read_time }}</p>
+            </div>
+        </div>
+
+        <!-- Featured Image -->
+        <div class="mb-12 rounded-xl overflow-hidden shadow-lg">
+            <img src="{% if article.image %}{{ article.image.url }}{% endif %}" alt="{{ article.title }}"
+                class="w-full h-auto object-cover"
+                onerror="this.src='https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1200&auto=format&fit=crop'; this.onerror=null;">
+        </div>
+
+        <!-- Article Content -->
+        <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-text-secondary leading-relaxed mb-8">
+                {{ article.excerpt }}
+            </p>
+
+            <!-- Main Article Content -->
+            <div class="article-content space-y-6 text-text-primary leading-relaxed">
+                <h2 class="text-3xl font-headline font-bold text-primary-900 mt-12 mb-6">Understanding the Basics</h2>
+                <p>
+                    In today's competitive job market, having the right strategy and approach is crucial for success.
+                    This comprehensive guide will walk you through everything you need to know to excel in your career
+                    journey.
+                </p>
+
+                <p>
+                    Whether you're just starting out, looking to make a career change, or aiming for that next
+                    promotion,
+                    understanding the fundamental principles outlined in this article will give you a significant
+                    advantage.
+                </p>
+
+                <h2 class="text-3xl font-headline font-bold text-primary-900 mt-12 mb-6">Key Strategies for Success</h2>
+                <p>
+                    Success in your career doesn't happen by accident. It requires careful planning, consistent effort,
+                    and the right knowledge. Here are the essential strategies you need to implement:
+                </p>
+
+                <ul class="list-disc pl-6 space-y-3 my-6">
+                    <li>Develop a clear understanding of your career goals and objectives</li>
+                    <li>Build and maintain a strong professional network</li>
+                    <li>Continuously update your skills and stay relevant in your field</li>
+                    <li>Create a compelling personal brand that showcases your unique value</li>
+                    <li>Stay informed about industry trends and market demands</li>
+                </ul>
+
+                <h2 class="text-3xl font-headline font-bold text-primary-900 mt-12 mb-6">Practical Implementation</h2>
+                <p>
+                    Now that you understand the key strategies, let's discuss how to put them into action.
+                    Implementation is where many professionals struggle, but with the right approach, you can
+                    make significant progress toward your career goals.
+                </p>
+
+                <div class="bg-primary-50 border-l-4 border-primary p-6 my-8 rounded-r-lg">
+                    <p class="text-primary-900 font-semibold mb-2">💡 Pro Tip:</p>
+                    <p class="text-primary-800">
+                        Start by focusing on one area at a time. Trying to implement everything at once can be
+                        overwhelming.
+                        Choose the strategy that will have the biggest impact on your current situation and master it
+                        before moving on.
+                    </p>
+                </div>
+
+                <h2 class="text-3xl font-headline font-bold text-primary-900 mt-12 mb-6">Common Mistakes to Avoid</h2>
+                <p>
+                    Even with the best intentions, it's easy to make mistakes that can derail your progress.
+                    Here are some common pitfalls to watch out for:
+                </p>
+
+                <ol class="list-decimal pl-6 space-y-3 my-6">
+                    <li>Neglecting to update your resume and professional profiles regularly</li>
+                    <li>Failing to network consistently and build meaningful relationships</li>
+                    <li>Not investing in continuous learning and skill development</li>
+                    <li>Underestimating the importance of personal branding</li>
+                    <li>Waiting too long to make necessary career moves</li>
+                </ol>
+
+                <h2 class="text-3xl font-headline font-bold text-primary-900 mt-12 mb-6">Moving Forward</h2>
+                <p>
+                    Armed with this knowledge, you're now better equipped to navigate your career path successfully.
+                    Remember that career development is a journey, not a destination. Stay committed to your goals,
+                    remain flexible in your approach, and don't be afraid to seek help when you need it.
+                </p>
+
+                <p>
+                    At USAJobsCareer, we're here to support you every step of the way. Whether you need help with your
+                    resume,
+                    interview preparation, or career strategy, our team of experts is ready to assist you in achieving
+                    your
+                    professional goals.
+                </p>
+            </div>
+        </div>
+
+        <!-- CTA Box -->
+        <div class="mt-16 bg-gradient-to-br from-primary to-primary-800 rounded-2xl p-8 md:p-12 text-center text-white">
+            <h3 class="text-3xl font-headline font-bold mb-4 text-white">Need Professional Help?</h3>
+            <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                Our career experts can help you implement these strategies and accelerate your career growth.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'website:packages' %}"
+                    class="btn-secondary inline-flex items-center justify-center px-8 py-4 text-lg font-semibold">
+                    View Our Services
+                </a>
+                <a href="{% url 'website:contact' %}"
+                    class="bg-white text-primary hover:bg-primary-50 inline-flex items-center justify-center px-8 py-4 rounded-lg text-lg font-semibold transition-smooth">
+                    Get Free Consultation
+                </a>
+            </div>
+        </div>
+    </div>
+</article>
+
+<!-- Related Articles -->
+{% if related_articles %}
+<section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="section-header text-center mb-12">Related Articles</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            {% for related in related_articles %}
+            <article class="card-elevated hover:shadow-strong transition-meaningful group overflow-hidden">
+                <a href="{% url 'website:article_detail' category.slug related.slug %}" class="block">
+                    <!-- Article Image -->
+                    <div class="relative overflow-hidden bg-slate-100 aspect-[16/10]">
+                        <img src="{% if related.image %}{{ related.image.url }}{% endif %}" alt="{{ related.title }}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.src='https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=600&auto=format&fit=crop'; this.onerror=null;">
+                    </div>
+
+                    <!-- Article Content -->
+                    <div class="p-6">
+                        <h3
+                            class="font-headline font-bold text-lg text-primary-900 mb-3 group-hover:text-primary transition-smooth leading-tight">
+                            {{ related.title }}
+                        </h3>
+
+                        <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                            {{ related.excerpt|truncatewords:15 }}
+                        </p>
+
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-text-secondary">{{ related.read_time }}</span>
+                            <span class="text-primary hover:text-primary-800 font-medium transition-smooth">
+                                Read →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{% url 'website:category_articles' category.slug %}"
+                class="btn-primary inline-flex items-center gap-2">
+                View All {{ category.name }} Articles
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Browse All Categories -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="section-header text-center mb-12">Browse All Topics</h2>
+
+        <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for cat in all_categories %}
+            <a href="{% url 'website:category_articles' cat.slug %}"
+                class="card-elevated hover:shadow-strong transition-meaningful group text-center p-6 {% if cat.slug == category.slug %}ring-2 ring-primary{% endif %}">
+                <h3
+                    class="font-headline font-semibold text-lg text-primary-900 group-hover:text-primary transition-smooth mb-2">
+                    {{ cat.name }}
+                </h3>
+                <p class="text-sm text-text-secondary">
+                    {{ cat.articles.count }} Articles
+                </p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,2142 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Professional Federal Resume Writing Services | USAJobsCareer{% endblock title %}
+{% block description %}Expert federal resume writing services tailored for USAJOBS success. Our professional writers
+create compelling resumes that highlight your qualifications for federal positions.{% endblock %}
+
+{% block extra_head %}
+<!-- PDF.js for accurate PDF text extraction -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div style="display:none;">{% csrf_token %}</div>
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-primary-50 to-secondary-100 py-20 lg:py-24 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5" />
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid)" class="text-primary" />
+        </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Hero Content -->
+            <div class="text-center lg:text-left">
+                <h1
+                    class="text-4xl md:text-5xl lg:text-6xl font-headline font-bold text-primary-900 mb-6 leading-tight animate-on-scroll">
+                    Transform Your Resume Into a
+                    <span class="text-gradient-primary">Career Catalyst</span>
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 leading-relaxed animate-on-scroll delay-100">
+                    Expert resume optimization for both federal USAJOBS applications and civilian ATS systems. Our
+                    proven process transforms your experience into compelling narratives that open doors.
+                </p>
+
+                <!-- Key Benefits -->
+                <div class="grid sm:grid-cols-2 gap-x-6 gap-y-4 animate-on-scroll delay-200">
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-success-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium text-primary-800">95% Interview Success Rate</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-success-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium text-primary-800">Federal & Civilian Expertise</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-success-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium text-primary-800">ATS Optimization Guaranteed</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-success-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium text-primary-800">7-Day Turnaround</span>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex justify-center lg:justify-start mt-12 mb-16">
+                    <a href="{% url 'website:packages' %}"
+                        class="btn-primary w-full sm:w-[480px] py-6 rounded-2xl font-bold flex items-center justify-center hover:-translate-y-1 transition-all duration-300 shadow-2xl hover:shadow-primary-300 text-2xl text-center border-b-4 border-primary-900 animate-on-scroll delay-300">
+                        View Services
+                    </a>
+                </div>
+
+                <div id="wordDuplicationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+                    <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-auto mt-20 relative"
+                        style="max-height: 80vh; overflow-y: auto;">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-headline font-bold text-primary-900">Word Duplication Analysis</h3>
+                            <button onclick="closeWordDuplicationModal()" class="text-gray-500 hover:text-gray-700">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="analysisResults" class="space-y-4">
+                            <!-- Drag and Drop Area -->
+                            <div id="uploadArea"
+                                class="border-2 border-dashed border-slate-300 rounded-lg p-8 text-center cursor-pointer hover:border-primary transition-colors"
+                                ondrop="handleDrop(event)" ondragover="handleDragOver(event)"
+                                ondragleave="handleDragLeave(event)"
+                                onclick="document.getElementById('resumeTextFile').click()">
+                                <input type="file" id="resumeTextFile" class="hidden" accept=".txt,.doc,.docx,.pdf"
+                                    onchange="handleFileSelect(event)">
+                                <svg class="w-12 h-12 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor"
+                                    viewBox="0 0 48 48">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" />
+                                </svg>
+                                <p class="text-lg font-medium text-text-primary mb-2">
+                                    Drop your resume here or click to browse
+                                </p>
+                                <p class="text-sm text-gray-500">Supports TXT, DOC, DOCX, PDF</p>
+                            </div>
+                            <!-- Upload Progress -->
+                            <div id="uploadProgress" class="hidden">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span id="fileName" class="text-sm font-medium text-primary-700 truncate"></span>
+                                    <span id="fileSize" class="text-xs text-text-muted"></span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2">
+                                    <div id="progressBar"
+                                        class="bg-primary h-2 rounded-full transition-all duration-300"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <!-- Analysis Results -->
+                            <div id="results" class="hidden space-y-4">
+                                <div id="duplicateWords" class="space-y-2"></div>
+                                <div id="suggestions" class="mt-4 bg-green-50 rounded-lg p-4"></div>
+                            </div>
+                            <!-- Error Message -->
+                            <div id="errorMessage" class="hidden p-4 bg-error-50 text-error-700 rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative animate-on-scroll delay-200">
+                <div class="relative z-10">
+                    <img src="https://images.unsplash.com/photo-1626105985445-6430a31f6f96?q=80&w=1200&auto=format&fit=crop"
+                        alt="Professional resume specialist analyzing resume on tablet in modern workspace"
+                        class="w-full h-96 lg:h-[500px] object-cover rounded-2xl shadow-strong"
+                        onerror="this.src='https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                </div>
+                <!-- Floating Stats Cards -->
+                <!--<div class="absolute -bottom-6 -left-6 bg-white rounded-lg p-4 shadow-strong">
+                        <div class="text-2xl font-headline font-bold text-primary-800">3-5x</div>
+                        <div class="text-sm text-text-secondary">More Interviews</div>
+                    </div>
+                    <div class="absolute -top-6 -right-6 bg-white rounded-lg p-4 shadow-strong">
+                        <div class="text-2xl font-headline font-bold text-secondary-700">$18K+</div>
+                        <div class="text-sm text-text-secondary">Salary Increase</div>
+                    </div>-->
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Quick Actions Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8 items-start">
+            <!-- Action 1 -->
+            <div class="flex flex-col items-center text-center group animate-on-scroll">
+                <a href="javascript:void(0)"
+                    class="btn-primary w-full h-24 mb-6 px-8 rounded-2xl font-bold flex items-center justify-center text-center hover:-translate-y-1 transition-all duration-300 shadow-xl hover:shadow-primary-200 text-xl border-b-4 border-primary-900"
+                    onclick="scrollToUpload()">
+                    Upload Your Resume
+                </a>
+                <p class="text-text-secondary font-medium text-base group-hover:text-primary transition-colors">
+                    Free Resume Critique
+                </p>
+            </div>
+
+            <!-- Action 2 -->
+            <div class="flex flex-col items-center text-center group animate-on-scroll delay-100">
+                <a href="javascript:void(0)"
+                    class="btn-secondary w-full h-24 mb-6 px-8 rounded-2xl font-bold flex items-center justify-center text-center hover:-translate-y-1 transition-all duration-300 shadow-xl hover:shadow-secondary-300 text-xl border-b-4 border-secondary-600"
+                    onclick="openQuiz()">
+                    Take Career Quiz
+                </a>
+                <p class="text-text-secondary font-medium text-base group-hover:text-secondary-700 transition-colors">
+                    Need help deciding? Take the quiz.
+                </p>
+            </div>
+
+            <!-- Action 3 -->
+            <div class="flex flex-col items-center text-center group animate-on-scroll delay-200">
+                <a href="https://verbs-counts.web.app/" target="_blank" rel="noopener noreferrer"
+                    class="btn-accent w-full h-24 mb-6 px-8 rounded-2xl font-bold flex items-center justify-center text-center hover:-translate-y-1 transition-all duration-300 shadow-xl hover:shadow-accent-200 text-xl border-b-4 border-blue-800">
+                    Check Action Verbs Duplication
+                </a>
+                <p
+                    class="text-text-secondary font-medium text-base group-hover:text-accent-700 transition-colors max-w-xs">
+                    Let's check Verb Repetitions in your Resume.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Expert Insight & Pain Points Section -->
+<section class="py-24 relative overflow-hidden bg-white">
+    <!-- Background Texture -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <section class="py-24 bg-slate-50 relative overflow-hidden">
+
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-[0.03]"
+                    style="background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 32px 32px;">
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+                    <!-- Professional Intro Layout (Split) -->
+                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-24 animate-on-scroll">
+
+                        <!-- Left: Headline & Agencies -->
+                        <div>
+                            <div
+                                class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold tracking-wide uppercase mb-6">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>
+                                Proven Expertise
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-headline font-bold text-slate-900 mb-6 leading-tight">
+                                Aligning résumés for <br>
+                                <span class="text-blue-700">Federal & Civilian Success.</span>
+                            </h2>
+                            <p class="text-lg text-slate-600 mb-6 font-medium">
+                                I've supported candidates for agencies like:
+                            </p>
+
+                            <!-- Agency Badges -->
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-700 font-semibold text-sm shadow-sm hover:border-blue-300 transition-colors">USDA</span>
+                                <span
+                                    class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-700 font-semibold text-sm shadow-sm hover:border-blue-300 transition-colors">DOJ</span>
+                                <span
+                                    class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-700 font-semibold text-sm shadow-sm hover:border-blue-300 transition-colors">USCIS</span>
+                                <span
+                                    class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-700 font-semibold text-sm shadow-sm hover:border-blue-300 transition-colors">FEMA</span>
+                                <span
+                                    class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-700 font-semibold text-sm shadow-sm hover:border-blue-300 transition-colors">TSA</span>
+                                <span
+                                    class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-700 font-semibold text-sm shadow-sm hover:border-blue-300 transition-colors">CDC</span>
+                            </div>
+                        </div>
+
+                        <!-- Right: Description / Insight -->
+                        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm relative">
+                            <!-- Quote Decoration -->
+                            <svg class="absolute top-6 right-6 w-10 h-10 text-slate-100" fill="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M14.017 21L14.017 18C14.017 16.896 14.321 16.066 14.929 15.51C15.563 14.954 16.527 14.676 17.821 14.676L18.785 14.676L18.785 17.824L17.821 17.824C17.476 17.824 17.25 17.915 17.143 18.097C17.062 18.257 17.022 18.528 17.022 18.91L17.022 21L14.017 21ZM5 21L5 18C5 16.896 5.304 16.066 5.912 15.51C6.546 14.954 7.51 14.676 8.804 14.676L9.768 14.676L9.768 17.824L8.804 17.824C8.459 17.824 8.233 17.915 8.126 18.097C8.045 18.257 8.005 18.528 8.005 18.91L8.005 21L5 21ZM12.424 9.172C10.74 7.428 9.898 5.438 9.898 3.202L9.898 3L13.12 3C13.12 4.706 13.626 6.03 14.638 6.972C15.676 7.914 17.098 8.385 18.904 8.385L18.904 11.533C16.148 11.533 13.918 10.746 12.214 9.172H12.424ZM3.406 9.172C1.722 7.428 0.88 5.438 0.88 3.202L0.88 3L4.102 3C4.102 4.706 4.608 6.03 5.62 6.972C6.658 7.914 8.08 8.385 9.886 8.385L9.886 11.533C7.13 11.533 4.9 10.746 3.196 9.172H3.406Z" />
+                            </svg>
+
+                            <p class="text-lg text-slate-700 leading-relaxed font-medium mb-4 relative z-10">
+                                "I know how to flip weak experience into strong impact. I know the patterns, the
+                                keywords, the structure, and exactly what HR wants to see."
+                            </p>
+                            <div class="flex items-center">
+                                <div class="h-px bg-slate-100 flex-1"></div>
+                                <span class="text-xs text-slate-400 font-semibold px-4 uppercase tracking-wider">Expert
+                                    Strategy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rest of Section starts here (Pain Points) -->
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+                        <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+                            <!-- Left Column: Authority Statement -->
+                            <div class="animate-on-scroll">
+                                <div
+                                    class="inline-flex items-center px-4 py-2 rounded-lg border border-primary-100 bg-primary-50 text-primary-700 font-bold tracking-wider text-sm uppercase mb-8">
+                                    <span class="w-2 h-2 rounded-full bg-primary-600 mr-2"></span>
+                                    The Reality Check
+                                </div>
+
+                                <h3
+                                    class="text-3xl md:text-4xl font-headline font-bold text-primary-900 mb-6 border-b border-gray-200 pb-4">
+                                    Why Highly Qualified Candidates Fail:
+                                </h3>
+
+                                <!-- Point 1 -->
+                                <div class="flex items-start group">
+                                    <div
+                                        class="flex-shrink-0 w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 mt-1 mr-5">
+                                        <svg class="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-white mb-2">The "One-Size-Fits-All" Resume
+                                        </h4>
+                                        <p class="text-slate-400 text-sm leading-relaxed">Using a civilian resume for
+                                            USAJOBS is the #1
+                                            reason for automatic rejection. Federal HR needs specific formatting.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Point 2 -->
+                                <div class="flex items-start group">
+                                    <div
+                                        class="flex-shrink-0 w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 mt-1 mr-5">
+                                        <svg class="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-white mb-2">Missing "Specialized Experience"
+                                        </h4>
+                                        <p class="text-slate-400 text-sm leading-relaxed">If you don't use the
+                                            <em>exact</em> language
+                                            from the OPM questionnaire, you will not be referred.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Point 3 -->
+                                <div class="flex items-start group">
+                                    <div
+                                        class="flex-shrink-0 w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 mt-1 mr-5">
+                                        <svg class="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-white mb-2">Duty Dumping vs. Impact</h4>
+                                        <p class="text-slate-400 text-sm leading-relaxed">Listing responsibilities
+                                            instead of
+                                            quantifiable achievements makes you forgettable in a stack of 500+
+                                            applicants.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- The Turnaround / Differentiators Strip -->
+                        <div class="mt-20 pt-12 border-t border-white/10 animate-on-scroll delay-300">
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <div class="text-center md:text-left">
+                                    <div class="text-4xl font-bold text-white mb-2">100%</div>
+                                    <div class="text-xs text-slate-400 uppercase tracking-widest font-semibold">
+                                        Alignment</div>
+                                    <p class="text-slate-500 text-sm mt-2">Keywords matched to OPM standards.</p>
+                                </div>
+                                <div class="text-center md:text-left">
+                                    <div class="text-4xl font-bold text-white mb-2">2-in-1</div>
+                                    <div class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Strategy
+                                    </div>
+                                    <p class="text-slate-500 text-sm mt-2">Optimized for both ATS bots & Humans.</p>
+                                </div>
+                                <div class="text-center md:text-left">
+                                    <div class="text-4xl font-bold text-white mb-2">7+ Years</div>
+                                    <div class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Avg.
+                                        Experience</div>
+                                    <p class="text-slate-500 text-sm mt-2">We know agency hidden patterns.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+            </section>
+
+            <!-- Authority/Agencies Statement Section -->
+            <section class="py-16 bg-white relative">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-on-scroll">
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-3xl md:text-5xl font-headline font-bold text-primary-900 mb-8 leading-tight">
+                            I've aligned thousands of résumés for agencies like
+                            <span class="text-secondary-600">USDA</span>,
+                            <span class="text-secondary-600">DOJ</span>,
+                            <span class="text-secondary-600">USCIS</span>,
+                            <span class="text-secondary-600">FEMA</span>,
+                            <span class="text-secondary-600">TSA</span>,
+                            <span class="text-secondary-600">CDC</span>, and more.
+                        </h2>
+
+                        <div class="w-24 h-1.5 bg-secondary-500 mx-auto rounded-full mb-8 opacity-60"></div>
+
+                        <p class="text-xl md:text-2xl text-text-secondary leading-relaxed font-medium italic">
+                            "I know how to flip weak experience into strong impact. I know the patterns, the
+                            keywords, the structure, and what HR actually wants to see."
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Sound Familiar Section -->
+            <section class="py-20 relative overflow-hidden"
+                style="background-color: #1B365D !important; color: white !important;">
+                <!-- Premium Brand Background Elements -->
+                <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                    <div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] blur-[120px] rounded-full"
+                        style="background-color: rgba(201, 169, 97, 0.08);">
+                    </div>
+                    <div class="absolute -bottom-[10%] -right-[10%] w-[40%] h-[40%] blur-[120px] rounded-full"
+                        style="background-color: rgba(255, 255, 255, 0.05);">
+                    </div>
+                </div>
+
+                <div class=" py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-20 animate-on-scroll pb-12">
+                        <h2 class="text-4xl md:text-5xl font-headline font-bold mb-6 tracking-tight"
+                            style="color: white !important;">
+                            Sound <span class="text-transparent bg-clip-text"
+                                style="color: #C9A961 !important; background-image: linear-gradient(to right, #C9A961, #E5C37E) !important; -webkit-background-clip: text !important; background-clip: text !important;">Familiar?</span>
+                        </h2>
+                        <p class="py-10 text-xl max-w-3xl mx-auto font-medium opacity-90">
+                            You're not crazy. You're not unqualified. The system just wasn't built to help you win.
+                        </p>
+                        <br>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Card 1 -->
+                        <div class="flex items-start p-8 rounded-3xl border transition-all duration-500 group animate-on-scroll relative overflow-hidden"
+                            style="background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08);">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                style="background-image: linear-gradient(to bottom right, rgba(201, 169, 97, 0.05), transparent);">
+                            </div>
+                            <div class="flex-shrink-0 mr- relative z-10" style="margin-right: 2.5rem !important;">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:border-[#C9A961]/50"
+                                    style="background-color: rgba(201, 169, 97, 0.1); border-color: rgba(201, 169, 97, 0.2);">
+                                    <svg class="w-6 h-6" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed font-medium mt-1 relative z-10"
+                                style="color: #f8fafc !important;">
+                                You've applied to 50, 100, even 300 jobs with no interviews
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="flex items-start p-8 rounded-3xl border transition-all duration-500 group animate-on-scroll delay-75 relative overflow-hidden"
+                            style="background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08);">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                style="background-image: linear-gradient(to bottom right, rgba(201, 169, 97, 0.05), transparent);">
+                            </div>
+                            <div class="flex-shrink-0 mr-8 relative z-10" style="margin-right: 2.5rem !important;">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:border-[#C9A961]/50"
+                                    style="background-color: rgba(201, 169, 97, 0.1); border-color: rgba(201, 169, 97, 0.2);">
+                                    <svg class="w-6 h-6" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed font-medium mt-1 relative z-10"
+                                style="color: #f8fafc !important;">
+                                You don't understand what hiring managers actually look for
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="flex items-start p-8 rounded-3xl border transition-all duration-500 group animate-on-scroll delay-100 relative overflow-hidden"
+                            style="background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08);">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                style="background-image: linear-gradient(to bottom right, rgba(201, 169, 97, 0.05), transparent);">
+                            </div>
+                            <div class="flex-shrink-0 mr-8 relative z-10" style="margin-right: 2.5rem !important;">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:border-[#C9A961]/50"
+                                    style="background-color: rgba(201, 169, 97, 0.1); border-color: rgba(201, 169, 97, 0.2);">
+                                    <svg class="w-6 h-6" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed font-medium mt-1 relative z-10"
+                                style="color: #f8fafc !important;">
+                                Your résumé is either too long, too short, too generic, or missing metrics
+                            </p>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="flex items-start p-8 rounded-3xl border transition-all duration-500 group animate-on-scroll delay-150 relative overflow-hidden"
+                            style="background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08);">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                style="background-image: linear-gradient(to bottom right, rgba(201, 169, 97, 0.05), transparent);">
+                            </div>
+                            <div class="flex-shrink-0 mr-8 relative z-10" style="margin-right: 2.5rem !important;">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:border-[#C9A961]/50"
+                                    style="background-color: rgba(201, 169, 97, 0.1); border-color: rgba(201, 169, 97, 0.2);">
+                                    <svg class="w-6 h-6" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed font-medium mt-1 relative z-10"
+                                style="color: #f8fafc !important;">
+                                You don't know how to "sell" your experience so it makes sense for the job
+                            </p>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="flex items-start p-8 rounded-3xl border transition-all duration-500 group animate-on-scroll delay-200 relative overflow-hidden"
+                            style="background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08);">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                style="background-image: linear-gradient(to bottom right, rgba(201, 169, 97, 0.05), transparent);">
+                            </div>
+                            <div class="flex-shrink-0 mr-8 relative z-10" style="margin-right: 2.5rem !important;">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:border-[#C9A961]/50"
+                                    style="background-color: rgba(201, 169, 97, 0.1); border-color: rgba(201, 169, 97, 0.2);">
+                                    <svg class="w-6 h-6" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed font-medium mt-1 relative z-10"
+                                style="color: #f8fafc !important;">
+                                You keep getting "not referred," "not selected," or flat-out ignored
+                            </p>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="flex items-start p-8 rounded-3xl border transition-all duration-500 group animate-on-scroll delay-250 relative overflow-hidden"
+                            style="background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08);">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                style="background-image: linear-gradient(to bottom right, rgba(201, 169, 97, 0.05), transparent);">
+                            </div>
+                            <div class="flex-shrink-0 mr-8 relative z-10" style="margin-right: 2.5rem !important;">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:border-[#C9A961]/50"
+                                    style="background-color: rgba(201, 169, 97, 0.1); border-color: rgba(201, 169, 97, 0.2);">
+                                    <svg class="w-6 h-6" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed font-medium mt-1 relative z-10"
+                                style="color: #f8fafc !important;">
+                                You're overwhelmed by the federal process and USAJOBS system
+                            </p>
+                        </div>
+
+                        <!-- Card 7 -->
+                        <div class="flex items-start p-8 rounded-3xl border transition-all duration-500 group animate-on-scroll delay-300 relative overflow-hidden"
+                            style="background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08);">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                style="background-image: linear-gradient(to bottom right, rgba(201, 169, 97, 0.05), transparent);">
+                            </div>
+                            <div class="flex-shrink-0 mr-8 relative z-10" style="margin-right: 2.5rem !important;">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:border-[#C9A961]/50"
+                                    style="background-color: rgba(201, 169, 97, 0.1); border-color: rgba(201, 169, 97, 0.2);">
+                                    <svg class="w-6 h-6" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed font-medium mt-1 relative z-10"
+                                style="color: #f8fafc !important;">
+                                You're scared of the 2026 job market because it looks tight and competitive
+                            </p>
+                        </div>
+
+                        <!-- Card 8 -->
+                        <div class="flex items-start p-8 rounded-3xl border transition-all duration-500 group animate-on-scroll delay-350 relative overflow-hidden"
+                            style="background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08);">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                style="background-image: linear-gradient(to bottom right, rgba(201, 169, 97, 0.05), transparent);">
+                            </div>
+                            <div class="flex-shrink-0 mr-8 relative z-10" style="margin-right: 2.5rem !important;">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:border-[#C9A961]/50"
+                                    style="background-color: rgba(201, 169, 97, 0.1); border-color: rgba(201, 169, 97, 0.2);">
+                                    <svg class="w-6 h-6" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed font-medium mt-1 relative z-10"
+                                style="color: #f8fafc !important;">
+                                You don't have a strategy — just hope, vibes, and praying something sticks
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Truth/Process Section -->
+            <section class="py-16 bg-white relative">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-on-scroll">
+                    <div class="max-w-4xl mx-auto">
+                        <p class="text-lg font-bold text-text-secondary mb-4 uppercase tracking-wider">
+                            Here's the truth:
+                        </p>
+                        <h2 class="text-3xl md:text-5xl font-headline font-bold text-primary-900 mb-8 leading-tight">
+                            It's not you.
+                            <span class="text-secondary-600">It's the process.</span>
+                        </h2>
+
+                        <div class="w-24 h-1.5 bg-secondary-500 mx-auto rounded-full mb-8 opacity-60"></div>
+
+                        <p class="text-xl md:text-2xl text-text-secondary leading-relaxed font-medium italic mb-8">
+                            "And once you understand how to work with it instead of against it, everything changes."
+                        </p>
+
+                        <h3 class="text-2xl md:text-3xl font-bold text-primary-900">
+                            That's exactly why I'm here.
+                        </h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resume Upload Section --> <!-- Existing line to target for replacement start -->
+            <!-- Differentiators Section -->
+            <section class="py-24 relative overflow-hidden bg-primary-900 text-white">
+                <!-- Background Elements -->
+                <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                    <div
+                        class="absolute top-[20%] left-[10%] w-[40%] h-[40%] blur-[120px] rounded-full bg-secondary-500/10">
+                    </div>
+                    <div
+                        class="absolute bottom-[20%] right-[10%] w-[40%] h-[40%] blur-[120px] rounded-full bg-primary-500/20">
+                    </div>
+                </div>
+
+                <div class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-16 animate-on-scroll">
+                        <h2 class=" text-3xl md:text-5xl font-headline font-bold mb-4"
+                            style="color: #C9A961 !important;">
+                            "Tazeen, What Makes Your Résumés Different?"
+                        </h2>
+                        <p class="text-xl text-secondary-400 font-medium italic">
+                            Here's the truth:
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Card 1 -->
+                        <div
+                            class="bg-white/5 border border-[#C9A961]/20 rounded-2xl p-8 hover:border-[#C9A961]/60 transition-all duration-300 group relative overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-[#C9A961]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-lg bg-[#C9A961]/10 flex items-center justify-center mb-6 relative z-10 border border-[#C9A961]">
+                                <!-- Target Icon -->
+                                <svg class="w-6 h-6" style="color: #C9A961;" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4 relative z-10">I align everything to the job
+                                announcement.
+                            </h3>
+                            <p class="text-slate-300 leading-relaxed relative z-10">Not "kinda," not "sorta" — exactly.
+                                OPM keywords,
+                                specialized experience, metrics,
+                                impact, structure — every single line.</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div
+                            class="bg-white/5 border border-[#C9A961]/20 rounded-2xl p-8 hover:border-[#C9A961]/60 transition-all duration-300 group relative overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-[#C9A961]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-lg bg-[#C9A961]/10 flex items-center justify-center mb-6 relative z-10 border border-[#C9A961]">
+                                <!-- Lightning Icon -->
+                                <svg class="w-6 h-6" style="color: #C9A961;" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4 relative z-10">I build résumés that pass BOTH
+                                civilian ATS
+                                and federal HR review.</h3>
+                            <p class="text-slate-300 leading-relaxed relative z-10">Most writers only know one lane. I
+                                dominate both.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div
+                            class="bg-white/5 border border-[#C9A961]/20 rounded-2xl p-8 hover:border-[#C9A961]/60 transition-all duration-300 group relative overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-[#C9A961]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-lg bg-[#C9A961]/10 flex items-center justify-center mb-6 relative z-10 border border-[#C9A961]">
+                                <!-- Ribbon/Medal Icon -->
+                                <svg class="w-6 h-6" style="color: #C9A961;" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path
+                                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4 relative z-10">I turn duties into achievements.
+                            </h3>
+                            <p class="text-slate-300 leading-relaxed relative z-10">You'll never get a duty-dumped
+                                résumé from me.
+                                Everything I write shows impact,
+                                percentages, dollars, and outcomes.</p>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div
+                            class="bg-white/5 border border-[#C9A961]/20 rounded-2xl p-8 hover:border-[#C9A961]/60 transition-all duration-300 group relative overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-[#C9A961]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-lg bg-[#C9A961]/10 flex items-center justify-center mb-6 relative z-10 border border-[#C9A961]">
+                                <!-- User/Group Icon -->
+                                <svg class="w-6 h-6" style="color: #C9A961;" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4 relative z-10">I know how agencies hire.</h3>
+                            <p class="text-slate-300 leading-relaxed relative z-10">TSA, DHS, USCIS, FEMA, USDA, DOD —
+                                each one has
+                                patterns. I know them. I write
+                                to them.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resume Upload Section -->
+            <section id="upload-section" class="py-20 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="section-header">Get Your Free Resume Analysis</h2>
+                        <p class="body-large text-text-secondary max-w-2xl mx-auto">
+                            Upload your current resume for a complimentary analysis. We'll identify opportunities for
+                            improvement
+                            and provide actionable insights.
+                        </p>
+                    </div>
+
+                    <div class="card-elevated">
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <!-- Upload Area -->
+                            <div>
+                                <div id="upload-area"
+                                    class="border-2 border-dashed border-slate-300 rounded-lg p-8 text-center hover:border-primary transition-smooth cursor-pointer"
+                                    onclick="document.getElementById('resume-file').click()">
+                                    <svg class="w-12 h-12 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor"
+                                        viewBox="0 0 48 48">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" />
+                                    </svg>
+                                    <p class="text-lg font-medium text-text-primary mb-2">Drop your resume here</p>
+                                    <p class="text-sm text-text-secondary">or click to browse files</p>
+                                    <p class="text-xs text-text-secondary mt-2">Supports PDF, DOC, DOCX (Max 5MB)</p>
+                                </div>
+                                <input type="file" id="resume-file" class="hidden" accept=".pdf,.doc,.docx"
+                                    onchange="handleFileUpload(event)">
+
+                                <!-- File Info -->
+                                <div id="file-info" class="hidden mt-4 p-4 bg-success-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <svg class="w-5 h-5 text-success-600 mr-2" fill="currentColor"
+                                            viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <span id="file-name" class="text-sm font-medium text-success-800"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Form -->
+                            <div>
+                                <form id="analysis-form" class="space-y-4">
+                                    <div>
+                                        <label for="full-name"
+                                            class="block text-sm font-medium text-text-primary mb-2">Full Name
+                                            *</label>
+                                        <input type="text" id="full-name" name="full_name" class="form-input" required>
+                                    </div>
+                                    <div>
+                                        <label for="email"
+                                            class="block text-sm font-medium text-text-primary mb-2">Email Address
+                                            *</label>
+                                        <input type="email" id="email" name="email" class="form-input" required>
+                                    </div>
+                                    <div>
+                                        <label for="phone"
+                                            class="block text-sm font-medium text-text-primary mb-2">Phone
+                                            Number</label>
+                                        <input type="tel" id="phone" name="phone_number" class="form-input">
+                                    </div>
+                                    <div>
+                                        <label for="career-level"
+                                            class="block text-sm font-medium text-text-primary mb-2">Career
+                                            Level *</label>
+                                        <select id="career-level" name="career_level" class="form-input" required>
+                                            <option value="">Select your level</option>
+                                            <option value="entry">Entry Level (0-2 years)</option>
+                                            <option value="mid">Mid-Level (3-7 years)</option>
+                                            <option value="senior">Senior Level (8-15 years)</option>
+                                            <option value="executive">Executive (15+ years)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="target-sector"
+                                            class="block text-sm font-medium text-text-primary mb-2">Target
+                                            Sector *</label>
+                                        <select id="target-sector" name="target_sector" class="form-input" required>
+                                            <option value="">Select target sector</option>
+                                            <option value="federal">Federal Government</option>
+                                            <option value="civilian">Private Sector</option>
+                                            <option value="both">Both Federal & Private</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn-primary w-full">Get Free Analysis</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Before/After Case Studies -->
+            <section class="py-20 bg-surface">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16 animate-on-scroll">
+                        <h2 class="section-header">Real Transformations, Real Results</h2>
+                        <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                            See how our strategic approach transforms careers. These before-and-after examples showcase
+                            the power of
+                            expert resume optimization.
+                        </p>
+                    </div>
+
+                    <div class="space-y-16">
+
+
+
+                        <!-- Case Study 1 -->
+                        <!-- Case Study 1 -->
+                        <div class="grid lg:grid-cols-2 gap-12 items-center animate-on-scroll">
+                            <div class="space-y-8">
+                                <div class="bg-slate-50 rounded-2xl p-8">
+                                    <div class="flex items-center mb-4">
+                                        <span
+                                            class="bg-error-100 text-error-600 px-3 py-1 rounded-full text-sm font-medium">Before</span>
+                                    </div>
+                                    <h4 class="font-headline font-semibold text-lg text-primary-800 mb-3">Limited
+                                        Federal Visibility</h4>
+                                    <p class="text-text-secondary mb-4">
+                                        "I was getting 'not referred' for almost every DHS and DoD job I applied for. My
+                                        experience wasn't being translated correctly for the GS levels I targeting."
+                                    </p>
+                                    <div class="flex items-center text-sm text-text-secondary">
+                                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        0 Referrals • 4 Months Searching
+                                    </div>
+                                </div>
+
+                                <div class="bg-success-50 rounded-2xl p-8">
+                                    <div class="flex items-center mb-4">
+                                        <span
+                                            class="bg-success-100 text-success-600 px-3 py-1 rounded-full text-sm font-medium">After</span>
+                                    </div>
+                                    <h4 class="font-headline font-semibold text-lg text-primary-800 mb-3">Strategic
+                                        GS-Level Positioning</h4>
+                                    <p class="text-text-secondary mb-4">
+                                        "The transformation was incredible. Within weeks of submitting my new resume, I
+                                        was getting interviews at my target grade levels across multiple agencies."
+                                    </p>
+                                    <div class="flex items-center text-sm text-success-600">
+                                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        3 Job Offers • $15K Salary Increase
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center lg:text-left">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop"
+                                    alt="Professional federal employee Robert Kim"
+                                    class="w-full h-[500px] object-cover object-top rounded-2xl shadow-strong mb-8"
+                                    onerror="this.src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+
+                                <div class="grid grid-cols-2 gap-6 mb-8">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-headline font-bold text-primary-800 mb-1">2 Weeks
+                                        </div>
+                                        <div class="text-sm text-text-secondary">First Referral</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-3xl font-headline font-bold text-secondary-700 mb-1">3</div>
+                                        <div class="text-sm text-text-secondary">Total Job Offers</div>
+                                    </div>
+                                </div>
+
+                                <blockquote class="testimonial-quote text-lg mb-4">
+                                    "My new resume opened doors I never thought possible in federal service. They didn't
+                                    just update my job history—they built a case for my value."
+                                </blockquote>
+                                <div class="font-headline font-semibold text-primary-800">Robert Kim</div>
+                                <div class="text-text-secondary">Program Analyst, Department of Defense</div>
+                            </div>
+                        </div>
+
+                        <!-- Case Study 2 -->
+                        <div class="grid lg:grid-cols-2 gap-12 items-center animate-on-scroll">
+                            <div class="order-2 lg:order-1 text-center lg:text-left">
+                                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=200&auto=format&fit=crop"
+                                    alt="Professional headshot of Maria Santos, corporate executive who successfully transitioned careers with strategic resume optimization"
+                                    class="w-32 h-32 rounded-full mx-auto lg:mx-0 mb-6 object-cover shadow-strong"
+                                    onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=1974&auto=format&fit=crop'; this.onerror=null;">
+
+                                <blockquote class="testimonial-quote text-lg mb-4">
+                                    "From military to corporate executive in 6 months. The strategic positioning made
+                                    all the
+                                    difference."
+                                </blockquote>
+                                <div class="font-headline font-semibold text-primary-800">Maria Santos</div>
+                                <div class="text-text-secondary mb-4">VP Operations, Fortune 500 Company</div>
+
+                                <div class="grid grid-cols-2 gap-4 text-center">
+                                    <div class="bg-white rounded-lg p-4 shadow-subtle">
+                                        <div class="text-2xl font-headline font-bold text-primary-800">6</div>
+                                        <div class="text-sm text-text-secondary">Months to VP</div>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-4 shadow-subtle">
+                                        <div class="text-2xl font-headline font-bold text-secondary-700">$35K</div>
+                                        <div class="text-sm text-text-secondary">Salary Jump</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="order-1 lg:order-2">
+                                <div class="bg-error-50 rounded-2xl p-8 mb-6">
+                                    <div class="flex items-center mb-4">
+                                        <span
+                                            class="bg-error-100 text-error-600 px-3 py-1 rounded-full text-sm font-medium">Before</span>
+                                    </div>
+                                    <h4 class="font-headline font-semibold text-lg text-primary-800 mb-3">
+                                        Military-to-Civilian
+                                        Resume</h4>
+                                    <ul class="space-y-2 text-sm text-text-secondary">
+                                        <li class="flex items-center">
+                                            <svg class="w-4 h-4 text-error-500 mr-2" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            Heavy military jargon and acronyms
+                                        </li>
+                                        <li class="flex items-center">
+                                            <svg class="w-4 h-4 text-error-500 mr-2" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            No translation to business value
+                                        </li>
+                                        <li class="flex items-center">
+                                            <svg class="w-4 h-4 text-error-500 mr-2" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            Limited civilian market appeal
+                                        </li>
+                                        <li class="flex items-center">
+                                            <svg class="w-4 h-4 text-error-500 mr-2" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            15% interview response rate
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-success-50 rounded-2xl p-8">
+                                    <div class="flex items-center mb-4">
+                                        <span
+                                            class="bg-success-100 text-success-600 px-3 py-1 rounded-full text-sm font-medium">After</span>
+                                    </div>
+                                    <h4 class="font-headline font-semibold text-lg text-primary-800 mb-3">
+                                        Executive-Level Resume
+                                    </h4>
+                                    <ul class="space-y-2 text-sm text-text-secondary">
+                                        <li class="flex items-center">
+                                            <svg class="w-4 h-4 text-success-600 mr-2" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            Business-focused language and metrics
+                                        </li>
+                                        <li class="flex items-center">
+                                            <svg class="w-4 h-4 text-success-600 mr-2" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            Leadership and P&L responsibility focus
+                                        </li>
+                                        <li class="flex items-center">
+                                            <svg class="w-4 h-4 text-success-600 mr-2" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            Executive-level positioning
+                                        </li>
+                                        <li class="flex items-center">
+                                            <svg class="w-4 h-4 text-success-600 mr-2" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            90% interview response rate
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Case Study 3 -->
+                        <div class="grid lg:grid-cols-2 gap-12 items-center animate-on-scroll">
+                            <div class="space-y-8">
+                                <div class="bg-slate-50 rounded-2xl p-8">
+                                    <div class="flex items-center mb-4">
+                                        <span
+                                            class="bg-error-100 text-error-600 px-3 py-1 rounded-full text-sm font-medium">Before</span>
+                                    </div>
+                                    <h4 class="font-headline font-semibold text-lg text-primary-800 mb-3">Generic
+                                        Resume, No Responses
+                                    </h4>
+                                    <p class="text-text-secondary mb-4">
+                                        "I was sending out dozens of applications with my old resume and getting zero
+                                        callbacks. I felt
+                                        invisible in the job market."
+                                    </p>
+                                    <div class="flex items-center text-sm text-text-secondary">
+                                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        0% Response Rate • 6 Months Searching
+                                    </div>
+                                </div>
+
+                                <div class="bg-success-50 rounded-2xl p-8">
+                                    <div class="flex items-center mb-4">
+                                        <span
+                                            class="bg-success-100 text-success-600 px-3 py-1 rounded-full text-sm font-medium">After</span>
+                                    </div>
+                                    <h4 class="font-headline font-semibold text-lg text-primary-800 mb-3">Strategic
+                                        Resume, Multiple
+                                        Offers</h4>
+                                    <p class="text-text-secondary mb-4">
+                                        "Within 3 weeks of using my new resume, I had 4 interviews scheduled and
+                                        received 2 job offers.
+                                        The difference was night and day."
+                                    </p>
+                                    <div class="flex items-center text-sm text-success-600">
+                                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        85% Response Rate • $22K Salary Increase
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center lg:text-left">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=800&auto=format&fit=crop"
+                                    alt="Professional woman Jennifer Martinez"
+                                    class="w-full h-[500px] object-cover object-top rounded-2xl shadow-strong mb-8"
+                                    onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop'; this.onerror=null;">
+
+                                <div class="grid grid-cols-2 gap-6 mb-8">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-headline font-bold text-primary-800 mb-1">3 Weeks
+                                        </div>
+                                        <div class="text-sm text-text-secondary">Average Time to Interview</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-3xl font-headline font-bold text-secondary-700 mb-1">2.3</div>
+                                        <div class="text-sm text-text-secondary">Average Job Offers</div>
+                                    </div>
+                                </div>
+
+                                <blockquote class="testimonial-quote text-lg mb-4">
+                                    "The strategic approach made all the difference. They didn't just rewrite my
+                                    resume—they
+                                    repositioned my entire career narrative."
+                                </blockquote>
+                                <div class="font-headline font-semibold text-primary-800">Jennifer Martinez</div>
+                                <div class="text-text-secondary">Senior Analyst, Department of Treasury</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Results Speak Louder Section -->
+            <section class="py-40 overflow-hidden"
+                style="background-color: #1b3053 !important; color: white !important;">
+                <div class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <!-- Content -->
+                        <div class="relative z-10 animate-on-scroll">
+                            <h2 class="text-4xl md:text-5xl font-headline font-bold mb-10 leading-tight"
+                                style="color: white !important;">
+                                Our Results Speak <span class="italic" style="color: #C9A961 !important;">Louder</span>
+                            </h2>
+                            <br>
+                            <ul class="space-y-6 mb-12">
+                                <li class="flex items-start group animate-on-scroll delay-100">
+                                    <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mr-4 mt-0.5 border"
+                                        style="background-color: rgba(201, 169, 97, 0.2); border-color: rgba(201, 169, 97, 0.4);">
+                                        <svg class="w-4 h-4" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-lg" style="color: #cbd5e1 !important;">
+                                        Clients
+                                        getting federal interviews much faster than on their own with no strategy</p>
+                                </li>
+                                <li class="flex items-start group animate-on-scroll delay-200">
+                                    <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mr-4 mt-0.5 border"
+                                        style="background-color: rgba(201, 169, 97, 0.2); border-color: rgba(201, 169, 97, 0.4);">
+                                        <svg class="w-4 h-4" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-lg" style="color: #cbd5e1 !important;">
+                                        People
+                                        landing jobs after being stuck for years</p>
+                                </li>
+                                <li class="flex items-start group animate-on-scroll delay-200">
+                                    <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mr-4 mt-0.5 border"
+                                        style="background-color: rgba(201, 169, 97, 0.2); border-color: rgba(201, 169, 97, 0.4);">
+                                        <svg class="w-4 h-4" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-lg" style="color: #cbd5e1 !important;">
+                                        Salary
+                                        jumps of $20K-$60K</p>
+                                </li>
+                                <li class="flex items-start group animate-on-scroll delay-200">
+                                    <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mr-4 mt-0.5 border"
+                                        style="background-color: rgba(201, 169, 97, 0.2); border-color: rgba(201, 169, 97, 0.4);">
+                                        <svg class="w-4 h-4" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-lg" style="color: #cbd5e1 !important;">
+                                        Clients
+                                        going from 0 callbacks to multiple offers</p>
+                                </li>
+                                <li class="flex items-start group animate-on-scroll delay-200">
+                                    <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mr-4 mt-0.5 border"
+                                        style="background-color: rgba(201, 169, 97, 0.2); border-color: rgba(201, 169, 97, 0.4);">
+                                        <svg class="w-4 h-4" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-lg" style="color: #cbd5e1 !important;">
+                                        Federal
+                                        referrals for the first time ever</p>
+                                </li>
+                                <li class="flex items-start group animate-on-scroll delay-200">
+                                    <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mr-4 mt-0.5 border"
+                                        style="background-color: rgba(201, 169, 97, 0.2); border-color: rgba(201, 169, 97, 0.4);">
+                                        <svg class="w-4 h-4" style="color: #C9A961;" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-lg" style="color: #cbd5e1 !important;">
+                                        Repeat
+                                        buyers who refuse to let ANYONE else touch their documents</p>
+                                </li>
+                            </ul>
+
+                            <div class="backdrop-blur-xl border border-white/10 rounded-2xl p-8 lg:p-10 text-center lg:text-left shadow-strong relative overflow-hidden group animate-on-scroll delay-300"
+                                style="background-color: rgba(255, 255, 255, 0.05);">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                </div>
+                                <p class="text-2xl font-headline font-semibold leading-relaxed relative z-10"
+                                    style="color: white !important;">
+                                    When people work with us, their career <span class="border-b-4 border-secondary/30"
+                                        style="color: #C9A961;">moves. Period.</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Image Area -->
+                        <div class="relative mt-20 lg:mt-0 px-4 animate-on-scroll delay-200">
+                            <!-- Background decorative shapes -->
+                            <div
+                                class="absolute -top-12 -right-12 w-64 h-64 bg-primary-500/20 rounded-full blur-[80px] -z-10 animate-pulse">
+                            </div>
+                            <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-accent-500/20 rounded-full blur-[80px] -z-10 animate-pulse"
+                                style="animation-delay: 1s;"></div>
+
+                            <div class="relative group">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-[2.5rem] rotate-3 scale-105 opacity-20 group-hover:rotate-0 group-hover:scale-100 transition-all duration-700">
+                                </div>
+                                <div
+                                    class="relative h-[600px] rounded-[2rem] overflow-hidden shadow-2xl border border-white/10">
+                                    <img src="{% static 'public/images/results_louder.jpg' %}"
+                                        alt="Lead Career Specialist"
+                                        class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-1000">
+
+                                    <!-- Floating stats overlay -->
+                                    <div class="absolute bottom-8 left-8 right-8 bg-black/60 backdrop-blur-md p-6 rounded-2xl border border-white/10 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500"
+                                        style="background-color: rgba(0, 0, 0, 0.6) !important;">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <p class="font-bold text-2xl" style="color: #4ade80 !important;">95%</p>
+                                                <p class="text-sm" style="color: #cbd5e1 !important;">Success Rate</p>
+                                            </div>
+                                            <div class="w-px h-10 bg-white/10"
+                                                style="background-color: rgba(255, 255, 255, 0.1);">
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-2xl" style="color: #60a5fa !important;">5K+</p>
+                                                <p class="text-sm" style="color: #cbd5e1 !important;">Careers
+                                                    Transformed</p>
+                                            </div>
+                                            <div class="w-px h-10 bg-white/10"
+                                                style="background-color: rgba(255, 255, 255, 0.1);">
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-2xl" style="color: #C9A961 !important;">$25K
+                                                </p>
+                                                <p class="text-sm" style="color: #cbd5e1 !important;">Avg. Increase</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ready to Stop Being Overlooked Section -->
+            <section class="py-24 bg-white relative overflow-hidden">
+                <div class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-on-scroll">
+                    <h2 class="text-2xl md:text-5xl font-headline font-bold text-primary-900 mb-6 leading-tight">
+                        Ready to Stop Being Overlooked?
+                    </h2>
+                    <p class="text-xl text-slate-600 mb-10 leading-relaxed font-medium max-w-2xl mx-auto">
+                        Get the résumé that actually <span class="text-primary-800 font-semibold">gets results</span>.
+                    </p>
+                    <div class="flex justify-center">
+                        <a href="{% url 'website:packages' %}"
+                            class="btn-primary min-w-[300px] px-12 py-6 rounded-2xl font-bold text-2xl shadow-xl hover:shadow-primary-300 hover:-translate-y-1 transition-all duration-300 border-b-4 border-primary-900 inline-flex items-center justify-center animate-on-scroll delay-100">
+                            View Services
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Career Quiz CTA -->
+            <section class="py-20 bg-gradient-to-r from-accent to-accent-700">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl md:text-4xl font-headline font-bold text-white mb-6">
+                        Not Sure Which Package Is Right for You?
+                    </h2>
+                    <p class="text-xl text-accent-100 mb-8 leading-relaxed">
+                        Take our 60-second career quiz to get personalized recommendations based on your experience
+                        level, career
+                        goals, and target market.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                        <button onclick="openQuiz()"
+                            class="bg-white text-accent px-8 py-4 rounded-lg font-headline font-semibold hover:bg-slate-50 transition-smooth shadow-strong">
+                            Take Career Quiz
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-center text-accent-200 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Free • No Obligation • Instant Results
+                    </div>
+                </div>
+            </section>
+
+            <!-- Career Quiz Modal -->
+            <div id="quiz-modal"
+                class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+                <div class="bg-white rounded-2xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="section-subheader">Career Assessment Quiz</h3>
+                            <button onclick="closeQuiz()" class="text-text-secondary hover:text-text-primary">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div id="quiz-content">
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-text-secondary">Question <span
+                                            id="current-question">1</span> of
+                                        5</span>
+                                    <div class="w-32 bg-slate-200 rounded-full h-2">
+                                        <div id="progress-bar" class="bg-primary h-2 rounded-full transition-smooth"
+                                            style="width: 20%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="question-container">
+                                <h4 class="text-lg font-headline font-semibold mb-4">What's your current career level?
+                                </h4>
+                                <div class="space-y-3">
+                                    <label
+                                        class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-primary cursor-pointer transition-smooth">
+                                        <input type="radio" name="career-level" value="entry" class="mr-3">
+                                        <span>Entry Level (0-2 years experience)</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-primary cursor-pointer transition-smooth">
+                                        <input type="radio" name="career-level" value="mid" class="mr-3">
+                                        <span>Mid-Level (3-7 years experience)</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-primary cursor-pointer transition-smooth">
+                                        <input type="radio" name="career-level" value="senior" class="mr-3">
+                                        <span>Senior Level (8-15 years experience)</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-primary cursor-pointer transition-smooth">
+                                        <input type="radio" name="career-level" value="executive" class="mr-3">
+                                        <span>Executive (15+ years experience)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between mt-8">
+                                <button id="prev-btn" onclick="previousQuestion()" class="btn-secondary"
+                                    disabled>Previous</button>
+                                <button id="next-btn" onclick="nextQuestion()" class="btn-primary">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endblock content %}
+
+            {% block scripts %}
+            {{ block.super }}
+            <script>
+                // Package Selection
+                function selectPackage(packageType) {
+                    // Store selection for potential use
+                    localStorage.setItem('selectedPackage', packageType);
+
+                    // Scroll to upload section
+                    document.getElementById('upload-section').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+
+
+
+                // File Upload Handling
+                function handleFileUpload(event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        // show small contact-style file info (keeps existing UI)
+                        const fileInfo = document.getElementById('file-info');
+                        const fileNameLabel = document.getElementById('file-name');
+                        if (fileInfo && fileNameLabel) {
+                            fileNameLabel.textContent = file.name;
+                            fileInfo.classList.remove('hidden');
+                        }
+
+                        // Update upload area appearance
+                        const uploadArea = document.getElementById('upload-area');
+                        if (uploadArea) {
+                            uploadArea.classList.add('border-success-500', 'bg-success-50');
+                            uploadArea.classList.remove('border-slate-300');
+                        }
+
+                        // Also run the analysis flow used by the analysis modal area so the resume is analyzed immediately
+                        // This reuses the existing analyzeFile/handleFile pipeline (which updates #uploadProgress, #progressBar, #results)
+                        try {
+                            // prefer calling handleFile which sets up progress UI then calls analyzeFile
+                            if (typeof handleFile === 'function') {
+                                handleFile(file);
+                            } else if (typeof analyzeFile === 'function') {
+                                // fallback
+                                document.getElementById('uploadProgress').classList.remove('hidden');
+                                document.getElementById('fileName').textContent = file.name;
+                                document.getElementById('fileSize').textContent = formatFileSize(file.size);
+                                document.getElementById('progressBar').style.width = '20%';
+                                setTimeout(() => {
+                                    document.getElementById('progressBar').style.width = '60%';
+                                    analyzeFile(file);
+                                }, 200);
+                            }
+                        } catch (err) {
+                            console.error('Error starting analysis:', err);
+                        }
+                    }
+                }
+
+                // Form Submission
+
+
+                // Scroll to Upload Section
+                function scrollToUpload() {
+                    document.getElementById('upload-section').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+
+                // Career Quiz Functionality
+                let currentQuestionIndex = 0;
+                let userAnswers = {}; // Store answers here
+
+                const quizQuestions = [
+                    {
+                        question: "What's your current career level?",
+                        options: [
+                            "Entry Level (0-2 years experience)",
+                            "Mid-Level (3-7 years experience)",
+                            "Senior Level (8-15 years experience)",
+                            "Executive (15+ years experience)"
+                        ],
+                        name: "career-level"
+                    },
+                    {
+                        question: "Which sector interests you most?",
+                        options: [
+                            "Federal Government",
+                            "Private Sector",
+                            "Both Federal & Private",
+                            "Non-profit/NGO"
+                        ],
+                        name: "target-sector"
+                    },
+                    {
+                        question: "What's your biggest career challenge?",
+                        options: [
+                            "Getting interview callbacks",
+                            "Transitioning between sectors",
+                            "Advancing to leadership roles",
+                            "Salary negotiation"
+                        ],
+                        name: "challenge"
+                    },
+                    {
+                        question: "How would you describe your current resume?",
+                        options: [
+                            "Needs major overhaul",
+                            "Good but needs optimization",
+                            "Professional but not getting results",
+                            "I don't have a resume"
+                        ],
+                        name: "resume-status"
+                    },
+                    {
+                        question: "What's your timeline for job search?",
+                        options: [
+                            "Actively searching now",
+                            "Planning to search in 1-3 months",
+                            "Exploring options for future",
+                            "Just researching possibilities"
+                        ],
+                        name: "timeline"
+                    }
+                ];
+
+                function openQuiz() {
+                    document.getElementById('quiz-modal').classList.remove('hidden');
+                    currentQuestionIndex = 0;
+                    updateQuizDisplay();
+                }
+
+                function closeQuiz() {
+                    document.getElementById('quiz-modal').classList.add('hidden');
+                }
+
+                function updateQuizDisplay() {
+                    const question = quizQuestions[currentQuestionIndex];
+                    const questionContainer = document.getElementById('question-container');
+                    const currentQuestionSpan = document.getElementById('current-question');
+                    const progressBar = document.getElementById('progress-bar');
+                    const prevBtn = document.getElementById('prev-btn');
+                    const nextBtn = document.getElementById('next-btn');
+
+                    currentQuestionSpan.textContent = currentQuestionIndex + 1;
+                    progressBar.style.width = ((currentQuestionIndex + 1) / quizQuestions.length * 100) + '%';
+
+                    let optionsHTML = '';
+                    question.options.forEach((option, index) => {
+                        optionsHTML += `
+                    <label class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-primary cursor-pointer transition-smooth">
+                        <input type="radio" name="${question.name}" value="${index}" class="mr-3">
+                        <span>${option}</span>
+                    </label>
+                `;
+                    });
+
+                    questionContainer.innerHTML = `
+                <h4 class="text-lg font-headline font-semibold mb-4">${question.question}</h4>
+                <div class="space-y-3">
+                    ${optionsHTML}
+                </div>
+            `;
+
+                    prevBtn.disabled = currentQuestionIndex === 0;
+                    nextBtn.textContent = currentQuestionIndex === quizQuestions.length - 1 ? 'Next' : 'Next';
+                }
+
+                function nextQuestion() {
+                    const currentQuestion = quizQuestions[currentQuestionIndex];
+                    const selectedOption = document.querySelector(`input[name="${currentQuestion.name}"]:checked`);
+
+                    if (!selectedOption) {
+                        alert('Please select an answer before continuing.');
+                        return;
+                    }
+
+                    // Store the answer
+                    const key = currentQuestion.name.replace('-', '_');
+                    userAnswers[key] = currentQuestion.options[selectedOption.value];
+                    console.log('Saved answer:', key, userAnswers[key]); // Debugging
+
+                    if (currentQuestionIndex === quizQuestions.length - 1) {
+                        // Show lead capture form instead of results directly
+                        showLeadCaptureForm();
+                    } else {
+                        currentQuestionIndex++;
+                        updateQuizDisplay();
+                    }
+                }
+
+                function showLeadCaptureForm() {
+                    const questionContainer = document.getElementById('question-container');
+                    const nextBtn = document.getElementById('next-btn');
+                    const prevBtn = document.getElementById('prev-btn');
+
+                    // Hide previous/next buttons for this step
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+
+                    questionContainer.innerHTML = `
+                <div class="text-center mb-6">
+                    <h4 class="text-xl font-headline font-semibold mb-2">Almost there!</h4>
+                    <p class="text-text-secondary">Enter your details to see your personalized recommendation.</p>
+                </div>
+                <form id="quiz-lead-form" onsubmit="submitQuiz(event)" class="space-y-4">
+                    <div>
+                        <label for="quiz-name" class="block text-sm font-medium text-text-primary mb-1">Full Name</label>
+                        <input type="text" id="quiz-name" name="name" required class="form-input w-full rounded-lg border-slate-300">
+                    </div>
+                    <div>
+                        <label for="quiz-email" class="block text-sm font-medium text-text-primary mb-1">Email Address</label>
+                        <input type="email" id="quiz-email" name="email" required class="form-input w-full rounded-lg border-slate-300">
+                    </div>
+                    <button type="submit" class="btn-primary w-full py-3 mt-4">See My Results</button>
+                    <p class="text-xs text-text-secondary text-center mt-2">We respect your privacy.</p>
+                </form>
+            `;
+                }
+
+                async function submitQuiz(e) {
+                    e.preventDefault();
+
+                    const submitBtn = e.target.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Analyzing...';
+
+                    // Add lead info to stored answers
+                    const leadData = {
+                        name: document.getElementById('quiz-name').value,
+                        email: document.getElementById('quiz-email').value,
+                        ...userAnswers,
+                        // Simple logic for recommended package based on career level
+                        recommended_package: userAnswers['career_level'] === 'Executive (15+ years experience)' ? 'Executive' :
+                            userAnswers['career_level'] === 'Senior Level (8-15 years experience)' ? 'Professional' : 'Professional'
+                    };
+
+                    console.log('Submitting data:', leadData); // Debugging
+
+                    try {
+                        const response = await fetch('/api/quiz-submission/', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRFToken': getCookie('csrftoken')
+                            },
+                            body: JSON.stringify(leadData)
+                        });
+
+                        if (response.ok) {
+                            showQuizResults(leadData.recommended_package);
+                        } else {
+                            const errorData = await response.json();
+                            console.error('Server Error:', errorData);
+                            alert(`Error: ${errorData.message || 'Something went wrong.'} (Status: ${response.status})`);
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = originalText;
+                        }
+                    } catch (error) {
+                        console.error('Fetch Error:', error);
+                        alert(`Connection error: ${error.message}. Please check your internet and ensure the server is running.`);
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
+                }
+
+                function getCookie(name) {
+                    let cookieValue = null;
+                    if (document.cookie && document.cookie !== '') {
+                        const cookies = document.cookie.split(';');
+                        for (let i = 0; i < cookies.length; i++) {
+                            const cookie = cookies[i].trim();
+                            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                                break;
+                            }
+                        }
+                    }
+                    return cookieValue;
+                }
+
+                function previousQuestion() {
+                    if (currentQuestionIndex > 0) {
+                        currentQuestionIndex--;
+                        updateQuizDisplay();
+                    }
+                }
+
+                function showQuizResults(recommendedPackage = 'Professional') {
+                    const questionContainer = document.getElementById('question-container');
+                    const validPackages = ['Essential', 'Professional', 'Executive'];
+                    const pkg = validPackages.includes(recommendedPackage) ? recommendedPackage : 'Professional';
+
+                    // Dynamic price based on package
+                    const prices = { 'Essential': '$299', 'Professional': '$499', 'Executive': '$799' };
+                    const price = prices[pkg] || '$499';
+
+                    questionContainer.innerHTML = `
+                <div class="text-center animate-fade-in">
+                    <div class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-headline font-semibold mb-4">Recommended Package: ${pkg}</h4>
+                    <p class="text-text-secondary mb-6">Based on your responses, our ${pkg} package would be the best fit for your career goals and experience level.</p>
+                    <div class="bg-primary-50 rounded-lg p-6 mb-6">
+                        <h5 class="font-headline font-semibold mb-3">What's Included:</h5>
+                        <ul class="text-left space-y-2 text-sm">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 text-success-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Professional resume rewrite
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 text-success-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                LinkedIn profile optimization
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 text-success-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Federal & civilian formats
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="text-2xl font-headline font-bold text-primary mb-4">${price}</div>
+                    
+                    <button class="btn-primary w-full" onclick="closeQuiz(); scrollToUpload();">Get Started Now</button>
+                    <button class="text-text-secondary mt-4 underline text-sm" onclick="closeQuiz()">Maybe Later</button>
+                </div>
+            `;
+
+                    // Buttons are now managed inside the innerHTML or hidden
+                    const prevBtn = document.getElementById('prev-btn');
+                    const nextBtn = document.getElementById('next-btn');
+                    if (prevBtn) prevBtn.style.display = 'none';
+                    if (nextBtn) nextBtn.style.display = 'none';
+                }
+
+                // Add scroll effect to header
+                window.addEventListener('scroll', function () {
+                    const header = document.querySelector('header');
+                    if (window.scrollY > 100) {
+                        header.classList.add('shadow-strong');
+                    } else {
+                        header.classList.remove('shadow-strong');
+                    }
+                });
+
+
+            </script>
+            <script>        // --- Resume word duplication analysis helpers ---
+                function getSynonyms(word) {
+                    const map = {
+                        managed: 'led, directed, oversaw, coordinated',
+                        developed: 'designed, created, built, implemented',
+                        improved: 'enhanced, optimized, strengthened',
+                        created: 'designed, initiated, launched',
+                        increased: 'boosted, grew, expanded'
+                    };
+                    return map[word.toLowerCase()];
+                }
+
+                function checkWordDuplication() {
+                    document.getElementById('wordDuplicationModal').classList.remove('hidden');
+                    document.getElementById('wordDuplicationModal').classList.add('flex', 'items-center', 'justify-center');
+                    resetUpload();
+                }
+
+                function closeWordDuplicationModal() {
+                    document.getElementById('wordDuplicationModal').classList.add('hidden');
+                    document.getElementById('wordDuplicationModal').classList.remove('flex', 'items-center', 'justify-center');
+                    resetUpload();
+                }
+
+                function resetUpload() {
+                    const fileInput = document.getElementById('resumeTextFile');
+                    if (fileInput) fileInput.value = '';
+                    document.getElementById('uploadArea').classList.remove('border-primary', 'bg-primary-50');
+                    document.getElementById('uploadArea').classList.add('border-slate-300');
+                    document.getElementById('progressBar').style.width = '0%';
+                    document.getElementById('results').classList.add('hidden');
+                    document.getElementById('errorMessage').classList.add('hidden');
+                    document.getElementById('duplicateWords').innerHTML = '';
+                    document.getElementById('suggestions').innerHTML = '';
+                    document.getElementById('uploadProgress').classList.add('hidden');
+                }
+
+                function handleDragOver(e) {
+                    e.preventDefault();
+                    document.getElementById('uploadArea').classList.add('border-primary', 'bg-primary-50');
+                }
+
+                function handleDragLeave(e) {
+                    e.preventDefault();
+                    document.getElementById('uploadArea').classList.remove('border-primary', 'bg-primary-50');
+                    document.getElementById('uploadArea').classList.add('border-slate-300');
+                }
+
+                function handleDrop(e) {
+                    e.preventDefault();
+                    const files = e.dataTransfer.files;
+                    if (files && files.length) handleFile(files[0]);
+                }
+
+                function handleFileSelect(e) {
+                    const file = e.target.files[0];
+                    if (file) handleFile(file);
+                }
+
+                function handleFile(file) {
+                    if (!file) return;
+                    // size check
+                    if (file.size > 5 * 1024 * 1024) {
+                        showError('File size too large. Maximum is 5MB.');
+                        return;
+                    }
+
+                    document.getElementById('uploadProgress').classList.remove('hidden');
+                    document.getElementById('fileName').textContent = file.name;
+                    document.getElementById('fileSize').textContent = formatFileSize(file.size);
+                    document.getElementById('progressBar').style.width = '20%';
+
+                    // small timeout to show progress bar
+                    setTimeout(() => {
+                        document.getElementById('progressBar').style.width = '60%';
+                        analyzeFile(file);
+                        uploadFileToBackend(file); // Upload to backend
+                    }, 200);
+                }
+
+                function uploadFileToBackend(file) {
+                    const formData = new FormData();
+                    formData.append('file', file);
+
+                    // We use the existing getCookie function relative to this scope or ensure it is available
+                    const csrftoken = getCookie('csrftoken');
+
+                    fetch('/api/upload-resume-scan/', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrftoken
+                        },
+                        body: formData
+                    }).then(response => {
+                        if (response.ok) {
+                            console.log('File uploaded to backend successfully');
+                        } else {
+                            console.warn('Backend upload failed', response.status);
+                        }
+                    }).catch(err => console.error('Error uploading file:', err));
+                }
+
+                function analyzeFile(file) {
+                    if (!file) return;
+                    const isPDF = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+
+                    if (isPDF && window.pdfjsLib) {
+                        const reader = new FileReader();
+                        reader.onload = function (evt) {
+                            const arrayBuffer = evt.target.result;
+                            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+                            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+                            loadingTask.promise.then(pdf => {
+                                const promises = [];
+                                for (let i = 1; i <= pdf.numPages; i++) {
+                                    promises.push(pdf.getPage(i).then(p => p.getTextContent().then(tc => tc.items.map(it => it.str).join(' '))));
+                                }
+                                Promise.all(promises).then(pages => {
+                                    const fullText = pages.join(' ');
+                                    document.getElementById('progressBar').style.width = '100%';
+                                    if (!fullText || fullText.trim().length < 30) {
+                                        showError('No selectable text found in this PDF. It may be a scanned image. Try uploading a DOCX/TXT or run OCR.');
+                                        document.getElementById('results').classList.remove('hidden');
+                                        return;
+                                    }
+                                    analyzeText(fullText);
+                                    document.getElementById('results').classList.remove('hidden');
+                                }).catch(err => showError('Error extracting PDF text: ' + (err && err.message ? err.message : err)));
+                            }).catch(err => showError('Error loading PDF: ' + (err && err.message ? err.message : err)));
+                        };
+                        reader.onerror = function (err) { showError('Error reading file: ' + err); };
+                        reader.readAsArrayBuffer(file);
+                    } else {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            const text = e.target.result || '';
+                            document.getElementById('progressBar').style.width = '100%';
+                            analyzeText(text);
+                            document.getElementById('results').classList.remove('hidden');
+                        };
+                        reader.onerror = function (err) { showError('Error reading file: ' + err); };
+                        reader.readAsText(file);
+                    }
+                }
+
+                function analyzeText(text) {
+                    // reset
+                    document.getElementById('duplicateWords').innerHTML = '';
+                    document.getElementById('suggestions').innerHTML = '';
+
+                    if (!text) {
+                        showError('No text to analyze.');
+                        return;
+                    }
+
+                    // Normalize and remove common PDF extraction artifacts, replacement chars and non-breaking spaces
+                    let cleaned = text.replace(/\uFFFD/g, ' ') // replacement character from bad font mapping
+                        .replace(/\u00A0/g, ' ') // non-breaking spaces
+                        .toLowerCase()
+                        .replace(/\/[a-z0-9]+\s*\d+(\.\d+)?/g, ' ') // remove PDF token patterns like /Font 12.0
+                        .replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ') // control chars
+                        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()\[\]<>"'\n\r\t]/g, ' ')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+
+                    // Conservative ignore list for PDF internals and noisy tokens (extendable)
+                    const ignore = new Set([
+                        'obj', 'endobj', 'stream', 'endstream', 'xref', 'trailer', 'startxref', '%%eof',
+                        'fontdescriptor', 'flatedecode', 'length', 'filter', 'procset', 'imageb', 'imagec', 'imagei', 'bytes',
+                        'fontname', 'basefont', 'names', 'cidfonttype2', 'cidsysteminfo', 'tounicode', 'resources', 'bbox', 'mediabox',
+                        'structparents', 'structparent', 'structtreeroot', 'annot', 'border', 'rect', 'group', 'marker', 'markinfo',
+                        // observed noisy tokens from PDFs
+                        'type', 'structelem', 'nonstruct', 'link', 'subtype', 'subtype:', 'span', 'div', 'td', 'tr', 'table',
+                        // common noisy tokens
+                        'http', 'https', 'www', 'com', 'org', 'net', 'github', 'adobe', 'sourcesanspro', 'times', 'regular', 'bold', 'maryamfatima1120'
+                    ]);
+
+                    // Extract word-like tokens (only letters) to avoid counting PDF structure tokens and numbers
+                    const matches = cleaned.match(/[a-z]{3,}/g);
+                    const words = matches ? matches.filter(w => !ignore.has(w)) : [];
+
+                    // If extraction produced mostly non-word tokens (noisy output), inform user and suggest DOCX/TXT or OCR
+                    const totalTokens = matches ? matches.length : 0;
+                    const validTokens = words.length;
+                    if (totalTokens && (validTokens / totalTokens) < 0.25) {
+                        showError('Extracted text looks noisy or contains PDF structural tokens. Try uploading a DOCX/TXT or run OCR on the PDF for accurate analysis.');
+                        return;
+                    }
+
+                    const freqs = {};
+                    words.forEach(w => freqs[w] = (freqs[w] || 0) + 1);
+
+                    const entries = Object.entries(freqs).sort((a, b) => b[1] - a[1]);
+                    if (entries.length === 0) {
+                        document.getElementById('duplicateWords').innerHTML = '<div class="p-4 bg-success-50 rounded-lg"><p class="text-success-700 font-medium">No significant words found for duplication analysis.</p></div>';
+                        return;
+                    }
+
+                    const high = entries.filter(([w, c]) => c > 5);
+                    const med = entries.filter(([w, c]) => c > 3 && c <= 5);
+                    const low = entries.filter(([w, c]) => c >= 2 && c <= 3);
+
+                    let html = '<div class="space-y-4">';
+                    if (high.length) {
+                        html += '<div class="p-3 bg-error-50 rounded-lg"><h5 class="font-medium text-error-700 mb-2">High Repetition (Used >5 times)</h5><ul class="space-y-1">';
+                        high.forEach(([w, c]) => {
+                            const syn = getSynonyms(w);
+                            html += `<li class="flex flex-col gap-1 py-1 border-b border-error-100"><div class="flex items-center justify-between"><span class="font-medium">${w}</span><span class="bg-error-100 text-error-800 px-2 py-1 rounded-full text-sm">${c} times</span></div>${syn ? `<div class="text-sm text-error-600">Try: ${syn}</div>` : ''}</li>`;
+                        });
+                        html += '</ul></div>';
+                    }
+                    if (med.length) {
+                        html += '<div class="p-3 bg-warning-50 rounded-lg"><h5 class="font-medium text-warning-700 mb-2">Moderate Repetition (4-5 times)</h5><ul class="space-y-1">';
+                        med.forEach(([w, c]) => html += `<li class="flex items-center justify-between"><span class="font-medium">${w}</span><span class="bg-warning-100 text-warning-800 px-2 py-1 rounded-full text-sm">${c} times</span></li>`);
+                        html += '</ul></div>';
+                    }
+                    if (low.length) {
+                        html += '<div class="p-3 bg-info-50 rounded-lg"><h5 class="font-medium text-info-700 mb-2">Low Repetition (2-3 times)</h5><ul class="space-y-1">';
+                        low.forEach(([w, c]) => html += `<li class="flex items-center justify-between"><span class="font-medium">${w}</span><span class="bg-info-100 text-info-800 px-2 py-1 rounded-full text-sm">${c} times</span></li>`);
+                        html += '</ul></div>';
+                    }
+                    html += '</div>';
+
+                    document.getElementById('duplicateWords').innerHTML = html;
+
+                    const recommendations = [];
+                    if (high.length) recommendations.push('Consider using synonyms for highly repeated words');
+                    if (med.length) recommendations.push('Vary action verbs and restructure some sentences');
+                    if (low.length) recommendations.push('Replace low-value repeated words with stronger alternatives');
+
+                    if (recommendations.length) {
+                        document.getElementById('suggestions').innerHTML = `<div class="p-4 bg-success-50 rounded-lg"><h5 class="font-medium text-success-700 mb-2">Recommendations:</h5><ul class="list-disc pl-5 space-y-2 text-sm text-success-800">${recommendations.map(r => `<li>${r}</li>`).join('')}</ul></div>`;
+                    }
+
+                    // scroll results into view inside modal
+                    const dupDiv = document.getElementById('duplicateWords');
+                    if (dupDiv) dupDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+                function showError(msg) {
+                    const err = document.getElementById('errorMessage');
+                    err.textContent = msg;
+                    err.classList.remove('hidden');
+                    document.getElementById('results').classList.remove('hidden');
+                }
+
+                function formatFileSize(bytes) {
+                    if (bytes === 0) return '0 Bytes';
+                    const k = 1024;
+                    const sizes = ['Bytes', 'KB', 'MB'];
+                    const i = Math.floor(Math.log(bytes) / Math.log(k));
+                    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+                }
+
+                // --- Resume Analysis Form Handler ---
+                function handleFileUpload(event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        document.getElementById('file-name').textContent = file.name;
+                        document.getElementById('file-info').classList.remove('hidden');
+                    }
+                }
+
+                document.getElementById('analysis-form').addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Manually gather form data from the specific inputs by ID to ensure we get snake_case values
+                    console.log("Full Name Input:", document.getElementById('full-name'));
+                    console.log("Full Name Value:", document.getElementById('full-name').value);
+
+                    const formData = new FormData();
+                    formData.append('full_name', document.getElementById('full-name').value);
+                    formData.append('email', document.getElementById('email').value);
+                    formData.append('phone', document.getElementById('phone').value);
+                    formData.append('career_level', document.getElementById('career-level').value);
+                    formData.append('target_sector', document.getElementById('target-sector').value);
+
+                    const fileInput = document.getElementById('resume-file');
+
+                    if (fileInput.files.length > 0) {
+                        formData.append('resume', fileInput.files[0]);
+                    }
+
+                    // Use getCookie defined above
+                    const csrftoken = getCookie('csrftoken');
+
+                    console.log("Submitting formData...");
+
+                    fetch('/api/resume-analysis/', {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'X-CSRFToken': csrftoken }
+                    })
+                        .then(response => {
+                            if (!response.ok) {
+                                return response.text().then(text => { throw new Error(text || response.statusText); });
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log("Server Response:", data);
+                            if (data.status === 'success') {
+                                alert('Success! Analysis Request Received! Check the admin panel.');
+                                this.reset();
+                                document.getElementById('file-info').classList.add('hidden');
+                                if (fileInput) fileInput.value = '';
+                            } else {
+                                alert('Error: ' + data.message);
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Fetch Error:', error);
+                            alert('Submission Failed. check console. Error: ' + error.toString().substring(0, 100));
+                        });
+                });
+                // Initialize Animations
+                document.addEventListener('DOMContentLoaded', function () {
+                    const observerOptions = {
+                        root: null,
+                        rootMargin: '0px',
+                        threshold: 0.1
+                    };
+
+                    const observer = new IntersectionObserver((entries, observer) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('animate-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, observerOptions);
+
+                    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                        observer.observe(el);
+                    });
+                });
+            </script>
+
+            <style>
+                .animate-on-scroll {
+                    opacity: 0;
+                    transform: translateY(30px);
+                    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+                    will-change: opacity, transform;
+                }
+
+                .animate-visible {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            </style>
+            {% endblock scripts %}

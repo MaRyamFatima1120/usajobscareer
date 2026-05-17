@@ -1,0 +1,68 @@
+<header class="bg-white shadow-subtle sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex-shrink-0">
+                <a href="{% url 'website:homepage' %}" class="flex items-center">
+                    <span class="ml-3 text-xl font-headline font-bold text-primary">USAJobsCareer</span>
+                </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-8">
+                    <a href="{% url 'website:resume_services' %}"
+                        class="text-text-primary hover:text-primary transition-smooth font-medium {% if active_page == 'resume_services' %}border-b-2 border-primary pb-1{% endif %}">Resume
+                        Services</a>
+                    <a href="{% url 'website:job_placement_services' %}"
+                        class="text-text-primary hover:text-primary transition-smooth font-medium {% if active_page == 'job_placement_services' %}border-b-2 border-primary pb-1{% endif %}">Job
+                        Placement</a>
+                    <a href="{% url 'website:career_advice' %}"
+                        class="text-text-primary hover:text-primary transition-smooth font-medium {% if active_page == 'career_advice' %}border-b-2 border-primary pb-1{% endif %}">Career
+                        Advice</a>
+                    <a href="{% url 'website:about' %}"
+                        class="text-text-primary hover:text-primary transition-smooth font-medium {% if active_page == 'about' %}border-b-2 border-primary pb-1{% endif %}">About</a>
+                    <a href="{% url 'website:contact' %}"
+                        class="text-text-primary hover:text-primary transition-smooth font-medium {% if active_page == 'contact' %}border-b-2 border-primary pb-1{% endif %}">Contact</a>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="{% url 'website:contact' %}#consultation-form" class="btn-primary">Schedule Now</a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <div class="md:hidden">
+                <button type="button"
+                    class="text-text-primary hover:text-primary focus:outline-none focus:text-primary transition-smooth"
+                    onclick="toggleMobileMenu()">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-slate-200">
+                <a href="{% url 'website:resume_services' %}"
+                    class="block px-3 py-2 text-text-primary hover:text-primary transition-smooth font-medium">Resume
+                    Services</a>
+                <a href="{% url 'website:job_placement_services' %}"
+                    class="block px-3 py-2 text-text-primary hover:text-primary transition-smooth font-medium">Job
+                    Placement</a>
+                <a href="{% url 'website:career_advice' %}"
+                    class="block px-3 py-2 text-text-primary hover:text-primary transition-smooth font-medium">Career
+                    Advice</a>
+                <a href="{% url 'website:about' %}"
+                    class="block px-3 py-2 text-text-primary hover:text-primary transition-smooth font-medium">About</a>
+                <a href="{% url 'website:contact' %}"
+                    class="block px-3 py-2 text-text-primary hover:text-primary transition-smooth font-medium">Contact</a>
+                <a href="#consultation-form" class="block px-3 py-2 btn-primary text-center mt-4">Schedule Now</a>
+            </div>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,1290 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Federal Job Placement Services | USAJobsCareer{% endblock %}
+{% block description %}Expert federal job placement services to help you land your dream government position. Our
+specialists guide you through the entire federal hiring process.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-primary-50 to-secondary-100 py-20 lg:py-24 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5" />
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid)" class="text-primary" />
+        </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Hero Content -->
+            <div class="text-center lg:text-left">
+                <h1
+                    class="text-4xl md:text-5xl lg:text-6xl font-headline font-bold text-primary-900 mb-6 leading-tight">
+                    Strategic Job Placement
+                    <span class="text-gradient-primary">That Accelerates</span> Your Career
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 leading-relaxed">
+                    Move beyond generic job boards and DIY approaches. Our proven methodology connects you with
+                    opportunities that align with your career trajectory in both federal and civilian markets.
+                </p>
+
+                <!-- Key Benefits -->
+                <div class="bg-white rounded-2xl p-6 shadow-strong mb-8">
+                    <div class="grid sm:grid-cols-3 gap-4 text-center">
+                        <div>
+                            <div class="text-2xl font-headline font-bold text-primary-800 mb-1">95%</div>
+                            <div class="text-sm text-text-secondary">Interview Success</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-headline font-bold text-secondary-700 mb-1">$22K</div>
+                            <div class="text-sm text-text-secondary">Avg Salary Increase</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-headline font-bold text-accent-600 mb-1">30 days</div>
+                            <div class="text-sm text-text-secondary">Avg Time to Offer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-12 justify-center lg:justify-start mt-12">
+                    <a href="{% url 'website:contact' %}"
+                        class="btn-primary w-full sm:w-auto min-w-[360px] px-20 py-14 rounded-2xl font-bold inline-flex items-center justify-center hover:-translate-y-2 transition-transform duration-300 shadow-2xl hover:shadow-primary-300 text-2xl text-center">Book
+                        Strategy Session</a>
+                    <a href="#success-stories"
+                        class="btn-secondary w-full sm:w-auto min-w-[360px] px-20 py-14 rounded-2xl font-bold inline-flex items-center justify-center hover:-translate-y-2 transition-transform duration-300 shadow-2xl hover:shadow-secondary-300 text-2xl text-center">View
+                        Success Stories</a>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative">
+                <div class="relative z-10">
+                    <img src="https://images.unsplash.com/photo-1714976694756-28bf07af3758?q=80&w=1200&auto=format&fit=crop"
+                        alt="Professional career strategist conducting one-on-one coaching session with client in modern office setting"
+                        class="w-full h-96 lg:h-[500px] object-cover rounded-2xl shadow-strong"
+                        onerror="this.src='https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=2126&auto=format&fit=crop'; this.onerror=null;">
+                </div>
+                <!-- Floating Success Card -->
+                <div class="absolute -bottom-6 -left-6 bg-white rounded-lg p-4 shadow-strong">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 bg-success-500 rounded-full mr-2"></div>
+                        <div class="text-sm font-medium text-primary-800">3 New Placements Today</div>
+                    </div>
+                </div>
+                <div class="absolute -top-6 -right-6 bg-white rounded-lg p-4 shadow-strong">
+                    <div class="text-lg font-headline font-bold text-secondary-700">Federal + Civilian</div>
+                    <div class="text-sm text-text-secondary">Dual Market Access</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How Our Job Placement Service Works -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-headline font-bold text-[#1B365D] tracking-tight mb-4">
+                How Our Job Placement Service Works
+            </h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                Everything you need to run a successful job search, backed by expert support until you're hired.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div
+                class="bg-white rounded-2xl border border-slate-100 p-8 shadow-subtle hover:shadow-strong transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="w-12 h-12 rounded-full bg-[#1B365D] text-white font-headline font-bold text-xl flex items-center justify-center mb-6 shadow-md">
+                        1
+                    </div>
+                    <h3 class="text-2xl font-bold text-[#1B365D] mb-4">Match with Your Coach</h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Get paired with a dedicated career coach who understands your industry, goals, and the
+                        federal/civilian markets you're targeting.
+                    </p>
+                </div>
+                <ul class="space-y-3 pt-6 border-t border-slate-100 mt-auto">
+                    <li class="flex items-start text-sm text-slate-700 font-medium">
+                        <svg class="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M5 13l4 4L19 7" />
+                        </svg>
+                        Initial career assessment and goal setting
+                    </li>
+                    <li class="flex items-start text-sm text-slate-700 font-medium">
+                        <svg class="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M5 13l4 4L19 7" />
+                        </svg>
+                        Personalized job search strategy
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+                class="bg-white rounded-2xl border border-slate-100 p-8 shadow-subtle hover:shadow-strong transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="w-12 h-12 rounded-full bg-[#C9A961] text-white font-headline font-bold text-xl flex items-center justify-center mb-6 shadow-md">
+                        2
+                    </div>
+                    <h3 class="text-2xl font-bold text-[#1B365D] mb-4">Personalized Strategy, Guided by Experts</h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        We don't just advise — we actively collaborate with you. Our experts refine your resume and
+                        LinkedIn, and provide clear, practical guidance at each stage.
+                    </p>
+                </div>
+                <ul class="space-y-3 pt-6 border-t border-slate-100 mt-auto">
+                    <li class="flex items-start text-sm text-slate-700 font-medium">
+                        <svg class="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M5 13l4 4L19 7" />
+                        </svg>
+                        Professional resume and LinkedIn overhaul
+                    </li>
+                    <li class="flex items-start text-sm text-slate-700 font-medium">
+                        <svg class="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M5 13l4 4L19 7" />
+                        </svg>
+                        Proactive outreach & application strategy
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+                class="bg-white rounded-2xl border border-slate-100 p-8 shadow-subtle hover:shadow-strong transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="w-12 h-12 rounded-full bg-[#1B365D] text-white font-headline font-bold text-xl flex items-center justify-center mb-6 shadow-md">
+                        3
+                    </div>
+                    <h3 class="text-2xl font-bold text-[#1B365D] mb-4">Find Hidden Opportunities</h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        One platform. Every advantage. Access jobs from all major job boards in one place, plus
+                        exclusive opportunities you won't find anywhere else.
+                    </p>
+                </div>
+                <ul class="space-y-3 pt-6 border-t border-slate-100 mt-auto">
+                    <li class="flex items-start text-sm text-slate-700 font-medium">
+                        <svg class="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M5 13l4 4L19 7" />
+                        </svg>
+                        Access to USAJOBS and major job boards
+                    </li>
+                    <li class="flex items-start text-sm text-slate-700 font-medium">
+                        <svg class="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M5 13l4 4L19 7" />
+                        </svg>
+                        Resume distribution to top employers
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Job Placement Benefits -->
+<section class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-headline font-extrabold text-primary-900 tracking-tight">
+                Why Choose Our Job Placement Service?</h2>
+            <p class="body-large text-slate-600 max-w-3xl mx-auto mt-6">
+                We're with you until you land your next job — placement support guaranteed. Four expert
+                services. One simple fee.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <!-- Benefit 1: Get Hired Faster -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful group">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
+                        style="background-color: #1B365D;">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-3 tracking-tight">Get Hired Faster
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Stand out, get interviews, and land your next role sooner with our proven
+                        strategies and expert guidance.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefit 2: Earn More -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful group">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
+                        style="background-color: #C9A961;">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-3 tracking-tight">Earn More</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Negotiate with confidence. We help you target higher-paying roles and maximize
+                        your compensation package.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefit 3: Save Time -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful group">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
+                        style="background-color: #1B365D;">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-3 tracking-tight">Save Time</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Skip the trial and error. Make faster, smarter decisions with expert guidance
+                        every step of the way.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefit 4: Avoid Mistakes -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful group">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
+                        style="background-color: #C9A961;">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-3 tracking-tight">Avoid Mistakes
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Show the best version of yourself, from resume to interview, with professional
+                        quality assurance.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefit 5: 24/7 Support -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful group">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
+                        style="background-color: #1B365D;">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-3 tracking-tight">Feel Supported
+                        24/7</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        We're always working in the background — whether you have a job, need a job, or
+                        you're looking for a new one.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefit 6: Expert Team -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful group">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
+                        style="background-color: #C9A961;">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-3 tracking-tight">Dedicated Team
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Work with certified professionals — personal coach, resume writer, and job
+                        search expert all in one.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Features Highlight -->
+        <div class="rounded-3xl p-8 md:p-12 text-center" style="background-color: #1B365D;">
+            <h3 class="text-2xl md:text-3xl font-headline font-bold text-white mb-6">
+                Fast, Effective, and Guaranteed Support
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-white">
+                    <div class="text-4xl font-headline font-bold mb-2">10+ years</div>
+                    <p class="text-white opacity-90">Experience supporting job seekers</p>
+                </div>
+                <div class="text-white">
+                    <div class="text-4xl font-headline font-bold mb-2">1M+</div>
+                    <p class="text-white opacity-90">Resumes and career documents created</p>
+                </div>
+                <div class="text-white">
+                    <div class="text-4xl font-headline font-bold mb-2">99%</div>
+                    <p class="text-white opacity-90">Participant satisfaction rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-headline font-extrabold text-primary-900 tracking-tight">
+                How Our Job Placement Service Works</h2>
+            <p class="body-large text-slate-600 max-w-3xl mx-auto mt-6">
+                Everything you need to run a successful job search, backed by expert support until
+                you're hired.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Step 1: Match with Coach -->
+            <div class="relative">
+                <div class="card-elevated hover:shadow-strong transition-meaningful h-full">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 rounded-full flex items-center justify-center shadow-lg"
+                        style="background-color: #1B365D;">
+                        <span class="text-white font-headline font-bold text-xl">1</span>
+                    </div>
+                    <div class="pt-6">
+                        <h3 class="section-subheader mb-4">Match with Your Coach</h3>
+                        <p class="body-regular text-text-secondary mb-6">
+                            Get paired with a dedicated career coach who understands your industry,
+                            goals, and the
+                            federal/civilian markets you're targeting.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Initial career assessment and goal setting
+                            </li>
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Personalized job search strategy development
+                            </li>
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Unlimited coaching sessions until hired
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Personalized Strategy -->
+            <div class="relative">
+                <div class="card-elevated hover:shadow-strong transition-meaningful h-full">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 rounded-full flex items-center justify-center shadow-lg"
+                        style="background-color: #C9A961;">
+                        <span class="text-white font-headline font-bold text-xl">2</span>
+                    </div>
+                    <div class="pt-6">
+                        <h3 class="section-subheader mb-4">Personalized Strategy, Guided by Experts</h3>
+                        <p class="body-regular text-text-secondary mb-6">
+                            We don't just advise — we actively collaborate with you. Our experts refine
+                            your resume and
+                            LinkedIn, and provide clear, practical guidance at each stage.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Professional resume and LinkedIn optimization
+                            </li>
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Personal branding and value proposition
+                            </li>
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Interview preparation and practice
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Advanced Technology -->
+            <div class="relative">
+                <div class="card-elevated hover:shadow-strong transition-meaningful h-full">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 rounded-full flex items-center justify-center shadow-lg"
+                        style="background-color: #1B365D;">
+                        <span class="text-white font-headline font-bold text-xl">3</span>
+                    </div>
+                    <div class="pt-6">
+                        <h3 class="section-subheader mb-4">Find Hidden Opportunities</h3>
+                        <p class="body-regular text-text-secondary mb-6">
+                            One platform. Every advantage. Access jobs from all major job boards in one
+                            place, plus
+                            exclusive opportunities you won't find anywhere else.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Access to USAJOBS and major job boards
+                            </li>
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Resume distribution to top employers
+                            </li>
+                            <li class="flex items-start text-sm text-text-secondary">
+                                <svg class="w-4 h-4 text-success-600 mr-3 mt-1 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Network expansion and recruiter connections
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Job Placement Packages -->
+<section id="packages" class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-headline font-bold text-[#1B365D] tracking-tight mb-4">
+                Job Placement Packages
+            </h2>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                One fee — we're with you until you get hired, guaranteed.
+            </p>
+            <div class="w-16 h-1 bg-[#C9A961] mx-auto mt-6 rounded-full"></div>
+            <div class="flex flex-wrap justify-center gap-8 items-stretch">
+                {% for package in placement_packages %}
+                <div class="card-elevated w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] flex-grow-0 flex-shrink-0 hover:shadow-strong transition-meaningful group relative overflow-hidden flex flex-col rounded-[2.5rem] border-2 {{ package.border_color_class }}"
+                    style="max-width: 400px; min-height: 600px;">
+                    {% if package.badge_text %}
+                    <div
+                        class="absolute top-0 right-0 bg-secondary text-primary-900 px-4 py-1 rounded-bl-xl font-bold text-xs uppercase tracking-widest z-20">
+                        {{ package.badge_text|upper }}</div>
+                    {% endif %}
+
+                    <div class="p-8 flex flex-col h-full text-center">
+                        <div
+                            class="w-24 h-24 icon-box-premium rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:border-accent/30 transition-smooth relative flex-shrink-0">
+                            <div class="package-icon-svg">
+                                {% if package.icon_svg %}
+                                {{ package.icon_svg|safe }}
+                                {% else %}
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                                    </path>
+                                </svg>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <h3 class="section-subheader mb-2 flex-shrink-0">{{ package.name }}</h3>
+                        <p class="body-regular text-text-secondary mb-6 min-h-[48px] flex-shrink-0">
+                            {{ package.description }}
+                        </p>
+
+                        <!-- Features Section (Grows to fill middle space) -->
+                        <div class="flex-grow mb-8 overflow-hidden">
+                            {% if package.features.all %}
+                            <ul class="text-left space-y-2">
+                                {% for feature in package.features.all %}
+                                <li class="flex items-start text-sm text-text-secondary">
+                                    <svg class="w-4 h-4 text-success-600 mr-2 flex-shrink-0 mt-0.5" fill="currentColor"
+                                        viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                    <span>{{ feature.text }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
+
+                        <!-- Price and Button Section (Always at bottom) -->
+                        <div class="flex-shrink-0 pt-6 border-t border-slate-50">
+                            <div class="text-4xl font-headline font-bold mb-8 text-primary-800">
+                                ${{ package.price|floatformat:0 }}</div>
+
+                            <a href="{% url 'website:checkout' %}?package={{ package.slug }}" target="_blank"
+                                class="{{ package.btn_class }} w-full text-center block py-4 px-6 font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                                Get Started
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Trust Badge / Footer Note -->
+            <div
+                class="mt-16 text-center bg-white rounded-2xl p-8 border border-slate-100 shadow-subtle max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-6">
+                <div class="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg class="w-8 h-8 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="text-left">
+                    <h4 class="text-lg font-bold text-[#1B365D] mb-1">100% Placement Guarantee</h4>
+                    <p class="text-sm text-slate-600">
+                        We don't stop working when your resume is done. Our dedicated team actively supports your job
+                        search, networking, and interview preparation until you accept an official job offer.
+                    </p>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- Interactive Methodology Flowchart -->
+<section class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Our Strategic Placement Methodology</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                A proven 6-step process that transforms your job search from reactive to strategic,
+                delivering
+                measurable results in both federal and civilian markets.
+            </p>
+        </div>
+
+        <!-- Methodology Steps -->
+        <div class="relative">
+            <div class="grid lg:grid-cols-6 gap-8 relative z-10 mt-12">
+                <!-- Step 1 -->
+                <div class="methodology-step text-center group" onclick="showStepDetails(1)">
+                    <div class="relative">
+                        <div
+                            class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-800 transition-smooth cursor-pointer relative z-20 shadow-lg">
+                            <span class="text-white font-headline font-bold text-lg">1</span>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-6 h-6 bg-secondary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-smooth z-30">
+                            <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h4 class="font-headline font-bold text-primary-900 mb-2">Career Assessment</h4>
+                    <p class="text-xs text-text-secondary leading-relaxed px-2">Comprehensive skills analysis and market
+                        positioning
+                        evaluation</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="methodology-step text-center group" onclick="showStepDetails(2)">
+                    <div class="relative">
+                        <div
+                            class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-800 transition-smooth cursor-pointer relative z-20 shadow-lg">
+                            <span class="text-white font-headline font-bold text-lg">2</span>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-6 h-6 bg-secondary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-smooth z-30">
+                            <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h4 class="font-headline font-bold text-primary-900 mb-2">Market Research</h4>
+                    <p class="text-xs text-text-secondary leading-relaxed px-2">Target identification and opportunity
+                        mapping across both sectors</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="methodology-step text-center group" onclick="showStepDetails(3)">
+                    <div class="relative">
+                        <div
+                            class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-800 transition-smooth cursor-pointer relative z-20 shadow-lg">
+                            <span class="text-white font-headline font-bold text-lg">3</span>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-6 h-6 bg-secondary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-smooth z-30">
+                            <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h4 class="font-headline font-bold text-primary-900 mb-2">Strategic Positioning</h4>
+                    <p class="text-xs text-text-secondary leading-relaxed px-2">Personal brand development and
+                        competitive differentiation</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="methodology-step text-center group" onclick="showStepDetails(4)">
+                    <div class="relative">
+                        <div
+                            class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-800 transition-smooth cursor-pointer relative z-20 shadow-lg">
+                            <span class="text-white font-headline font-bold text-lg">4</span>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-6 h-6 bg-secondary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-smooth z-30">
+                            <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h4 class="font-headline font-bold text-primary-900 mb-2">Application Strategy</h4>
+                    <p class="text-xs text-text-secondary leading-relaxed px-2">Targeted applications with customized
+                        messaging and timing</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="methodology-step text-center group" onclick="showStepDetails(5)">
+                    <div class="relative">
+                        <div
+                            class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-800 transition-smooth cursor-pointer relative z-20 shadow-lg">
+                            <span class="text-white font-headline font-bold text-lg">5</span>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-6 h-6 bg-secondary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-smooth z-30">
+                            <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h4 class="font-headline font-bold text-primary-900 mb-2">Interview Mastery</h4>
+                    <p class="text-xs text-text-secondary leading-relaxed px-2">Comprehensive preparation and practice
+                        for both market types</p>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="methodology-step text-center group" onclick="showStepDetails(6)">
+                    <div class="relative">
+                        <div
+                            class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-800 transition-smooth cursor-pointer relative z-20 shadow-lg">
+                            <span class="text-white font-headline font-bold text-lg">6</span>
+                        </div>
+                        <div
+                            class="absolute -top-2 -right-2 w-6 h-6 bg-secondary rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-smooth z-30">
+                            <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h4 class="font-headline font-bold text-primary-900 mb-2">Offer Negotiation</h4>
+                    <p class="text-xs text-text-secondary leading-relaxed px-2">Strategic negotiation and decision
+                        support for optimal outcomes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step Details Modal -->
+        <div id="step-modal"
+            class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-2xl w-full p-8 relative">
+                <button onclick="closeStepDetails()"
+                    class="absolute top-4 right-4 text-text-secondary hover:text-primary transition-smooth">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                <div id="step-content">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Rate Dashboard -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Real-Time Success Metrics</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                Our data-driven approach delivers consistent results. See how our strategic methodology
+                translates into
+                career advancement success.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Success Dashboard -->
+            <div class="space-y-8">
+                <!-- Federal Success Rate -->
+                <div class="bg-primary-50 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-headline font-semibold text-primary-800">Federal Placement
+                            Success</h4>
+                        <span class="text-2xl font-headline font-bold text-primary-900">
+                            {{ monthly_insight.federal_success_rate }}%
+                        </span>
+                    </div>
+                    <div class="w-full bg-primary-200 rounded-full h-3 mb-2">
+                        <div class="bg-primary h-3 rounded-full"
+                            style="width: {{ monthly_insight.federal_success_rate }}%"></div>
+                    </div>
+                    <p class="text-sm text-primary-600">Based on {{ monthly_insight.federal_placements_count }} federal
+                        placements in {% now 'Y' %}</p>
+                </div>
+
+                <!-- Civilian Success Rate -->
+                <div class="bg-accent-50 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-headline font-semibold text-accent-800">Civilian Placement
+                            Success</h4>
+                        <span class="text-2xl font-headline font-bold text-accent-900">
+                            {{ monthly_insight.civilian_success_rate }}%
+                        </span>
+                    </div>
+                    <div class="w-full bg-accent-200 rounded-full h-3 mb-2">
+                        <div class="bg-accent h-3 rounded-full"
+                            style="width: {{ monthly_insight.civilian_success_rate }}%"></div>
+                    </div>
+                    <p class="text-sm text-accent-600">Based on {{ monthly_insight.civilian_placements_count }} civilian
+                        placements in {% now 'Y' %}</p>
+                </div>
+
+                <!-- Average Timeline -->
+                <div class="bg-secondary-50 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-headline font-semibold text-secondary-800">Average Time to Offer
+                        </h4>
+                        <span class="text-2xl font-headline font-bold text-secondary-900">30 days</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <div class="text-lg font-headline font-bold text-secondary-800">
+                                {{ monthly_insight.avg_time_civilian }}
+                            </div>
+                            <div class="text-xs text-secondary-600">Civilian</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-headline font-bold text-secondary-800">
+                                {{ monthly_insight.avg_time_federal }}
+                            </div>
+                            <div class="text-xs text-secondary-600">Federal</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-headline font-bold text-secondary-800">
+                                {{ monthly_insight.avg_time_dual }}
+                            </div>
+                            <div class="text-xs text-secondary-600">Dual-Track</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Comparison -->
+            <div class="space-y-6">
+                <div class="text-center mb-8">
+                    <h3 class="section-subheader">Market Comparison Tool</h3>
+                    <p class="body-regular text-text-secondary">Compare opportunities across both
+                        sectors</p>
+                </div>
+
+                <!-- Comparison Chart -->
+                <div class="bg-surface rounded-2xl p-6">
+                    <div class="grid grid-cols-3 gap-4 text-center mb-6">
+                        <div class="text-sm font-medium text-text-secondary">Metric</div>
+                        <div class="text-sm font-medium text-primary-800">Federal</div>
+                        <div class="text-sm font-medium text-accent-800">Civilian</div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-4 items-center py-3 border-b border-slate-200">
+                            <div class="text-sm text-text-secondary">Avg Salary</div>
+                            <div class="text-center">
+                                <span class="text-lg font-headline font-bold text-primary-800">
+                                    {{ monthly_insight.federal_avg_salary }}
+                                </span>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-lg font-headline font-bold text-accent-800">
+                                    {{ monthly_insight.civilian_avg_salary }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 items-center py-3 border-b border-slate-200">
+                            <div class="text-sm text-text-secondary">Job Security</div>
+                            <div class="text-center">
+                                <div class="flex justify-center">
+                                    <div class="flex space-x-1">
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="flex justify-center">
+                                    <div class="flex space-x-1">
+                                        <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                        <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                        <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                        <div class="w-2 h-2 bg-slate-300 rounded-full"></div>
+                                        <div class="w-2 h-2 bg-slate-300 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 items-center py-3 border-b border-slate-200">
+                            <div class="text-sm text-text-secondary">Benefits</div>
+                            <div class="text-center">
+                                <div class="flex justify-center">
+                                    <div class="flex space-x-1">
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="flex justify-center">
+                                    <div class="flex space-x-1">
+                                        <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                        <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                        <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                        <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                        <div class="w-2 h-2 bg-slate-300 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 items-center py-3">
+                            <div class="text-sm text-text-secondary">Growth Rate</div>
+                            <div class="text-center">
+                                <span class="text-lg font-headline font-bold text-primary-800">
+                                    {{ monthly_insight.federal_growth_rate }}
+                                </span>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-lg font-headline font-bold text-accent-800">
+                                    {{ monthly_insight.civilian_growth_rate }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="{% url 'website:contact' %}" class="btn-secondary">Get Personalized
+                        Analysis</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Testimonials -->
+<section id="success-stories" class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Success Stories from Our Clients</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                Hear directly from professionals who transformed their careers with our strategic
+                placement services.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            {% for story in success_stories %}
+            <!-- Video Testimonial {{ forloop.counter }} -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful flex flex-col justify-between">
+                <div>
+                    <div class="relative mb-6">
+                        {% if story.image %}
+                        <img src="{{ story.image.url }}" alt="{{ story.client_name }}"
+                            class="w-full h-64 object-cover rounded-lg">
+                        {% elif story.image_url %}
+                        <img src="{{ story.image_url }}" alt="{{ story.client_name }}"
+                            class="w-full h-64 object-cover rounded-lg"
+                            onerror="this.src='https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                        {% else %}
+                        <div
+                            class="w-full h-64 bg-slate-200 rounded-lg flex items-center justify-center text-slate-500 font-headline">
+                            No Image</div>
+                        {% endif %}
+                        <div
+                            class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-center justify-center">
+                            {% if story.video_file %}
+                            <button
+                                onclick="playVideo('{{ story.video_file.url|escapejs }}', '{{ story.client_name|escapejs }}')"
+                                class="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:bg-slate-100 transition-smooth shadow-lg hover:scale-110">
+                                <svg class="w-6 h-6 text-primary ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </button>
+                            {% elif story.video_url %}
+                            <button
+                                onclick="playVideo('{{ story.video_url|escapejs }}', '{{ story.client_name|escapejs }}')"
+                                class="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:bg-slate-100 transition-smooth shadow-lg hover:scale-110">
+                                <svg class="w-6 h-6 text-primary ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </button>
+                            {% else %}
+                            <span
+                                class="bg-white px-4 py-2 rounded-full text-xs font-semibold text-slate-700 shadow">Story
+                                Only (No Video)</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-headline font-semibold text-primary-800 mb-2">{{ story.client_name }}</h4>
+                        <p class="text-sm text-text-secondary mb-4">{{ story.client_title }}</p>
+                        <blockquote class="testimonial-quote text-base mb-4">
+                            "{{ story.quote }}"
+                        </blockquote>
+                    </div>
+                </div>
+                {% if story.salary_increase or story.career_transition %}
+                <div class="text-center pt-4 border-t border-slate-100 mt-4">
+                    <div class="flex items-center justify-center space-x-4 text-sm text-success-600 font-semibold">
+                        {% if story.salary_increase %}<span>{{ story.salary_increase }}</span>{% endif %}
+                        {% if story.salary_increase and story.career_transition %}<span>•</span>{% endif %}
+                        {% if story.career_transition %}<span>{{ story.career_transition }}</span>{% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Video Modal -->
+        <div id="video-modal"
+            class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-4xl w-full p-8 relative">
+                <button onclick="closeVideo()"
+                    class="absolute top-4 right-4 text-text-secondary hover:text-primary transition-smooth">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                <div id="video-content" class="aspect-video bg-slate-100 rounded-lg flex items-center justify-center">
+                    <p class="text-text-secondary">Video testimonial would play here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Strategy Call CTA -->
+<section class="py-20 bg-gradient-to-r from-primary to-primary-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-headline font-bold text-white mb-6">
+            Ready to Accelerate Your Career?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8 leading-relaxed">
+            Book a complimentary strategy session and discover how our proven methodology can transform
+            your job search
+            into a strategic career advancement plan.
+        </p>
+
+        <!-- Booking Calendar Widget -->
+        <div class="bg-white rounded-2xl p-8 mb-8 max-w-2xl mx-auto">
+            <h3 class="font-headline font-semibold text-primary-800 mb-6">Schedule Your Strategy Session
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <button onclick="selectSessionType('federal')"
+                    class="session-type-btn p-4 border-2 border-slate-200 rounded-lg hover:border-primary hover:bg-primary-50 transition-smooth text-left">
+                    <div class="font-headline font-semibold text-primary-800 mb-2">Federal Focus Session
+                    </div>
+                    <p class="text-sm text-text-secondary">15 minutes free • USAJOBS strategy & federal
+                        market insights</p>
+                </button>
+                <button onclick="selectSessionType('civilian')"
+                    class="session-type-btn p-4 border-2 border-slate-200 rounded-lg hover:border-primary hover:bg-primary-50 transition-smooth text-left">
+                    <div class="font-headline font-semibold text-primary-800 mb-2">Civilian Focus
+                        Session</div>
+                    <p class="text-sm text-text-secondary">15 minutes free • Corporate strategy & executive
+                        positioning</p>
+                </button>
+            </div>
+            <button onclick="selectSessionType('dual')"
+                class="session-type-btn w-full p-4 border-2 border-slate-200 rounded-lg hover:border-primary hover:bg-primary-50 transition-smooth text-left mb-6">
+                <div class="font-headline font-semibold text-primary-800 mb-2">Dual-Market Strategy
+                    Session</div>
+                <p class="text-sm text-text-secondary">15 minutes free • Comprehensive dual-track career
+                    planning</p>
+            </button>
+            <p class="text-xs text-text-secondary text-center mb-6 italic">Note: For long sessions time, we'll charge a
+                minimum fee.</p>
+            <a href="{% url 'website:contact' %}" class="btn-primary w-full">Book Your Session Now</a>
+        </div>
+
+        <div class="flex items-center justify-center text-primary-200 text-sm">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                    clip-rule="evenodd" />
+            </svg>
+            100% Confidential • No Obligation • Immediate Value
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+{{ block.super }}
+<script>
+    // Step Details Modal
+    const stepDetails = {
+        1: {
+            title: "Career Assessment",
+            content: "Comprehensive evaluation of your skills, experience, and career goals. We analyze your background against both federal and civilian market requirements to identify optimal positioning strategies.",
+            features: ["Skills gap analysis", "Market positioning assessment", "Career trajectory mapping", "Competitive advantage identification"]
+        },
+        2: {
+            title: "Market Research",
+            content: "Deep dive into current opportunities across both sectors. We identify target positions, analyze hiring trends, and map the competitive landscape to inform your strategy.",
+            features: ["Federal agency analysis", "Corporate market intelligence", "Salary benchmarking", "Opportunity pipeline mapping"]
+        },
+        3: {
+            title: "Strategic Positioning",
+            content: "Develop your unique value proposition and professional brand. We craft compelling narratives that resonate with both federal and civilian hiring managers.",
+            features: ["Personal brand development", "Value proposition crafting", "Competitive differentiation", "Professional narrative creation"]
+        },
+        4: {
+            title: "Application Strategy",
+            content: "Targeted application approach with customized messaging for each opportunity. We optimize timing, tailor content, and ensure maximum impact for every submission.",
+            features: ["Application prioritization", "Custom messaging", "Timing optimization", "Follow-up strategies"]
+        },
+        5: {
+            title: "Interview Mastery",
+            content: "Comprehensive interview preparation tailored to each market type. We provide practice sessions, question banks, and strategic coaching for optimal performance.",
+            features: ["Mock interview sessions", "Question preparation", "Presentation coaching", "Confidence building"]
+        },
+        6: {
+            title: "Offer Negotiation",
+            content: "Strategic negotiation support to maximize your compensation and benefits. We provide market data, negotiation tactics, and decision-making frameworks.",
+            features: ["Salary negotiation", "Benefits optimization", "Multiple offer management", "Decision support"]
+        }
+    };
+
+    function showStepDetails(stepNumber) {
+        const modal = document.getElementById('step-modal');
+        const content = document.getElementById('step-content');
+        const step = stepDetails[stepNumber];
+
+        content.innerHTML = `
+                <h3 class="section-subheader mb-4">${step.title}</h3>
+                <p class="body-regular text-text-secondary mb-6">${step.content}</p>
+                <h4 class="font-headline font-semibold text-primary-800 mb-4">Key Components:</h4>
+                <ul class="space-y-2">
+                    ${step.features.map(feature => `
+                        <li class="flex items-center text-sm text-text-secondary">
+                            <svg class="w-4 h-4 text-success-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            ${feature}
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+
+        modal.classList.remove('hidden');
+    }
+
+    function closeStepDetails() {
+        const modal = document.getElementById('step-modal');
+        modal.classList.add('hidden');
+    }
+
+    // Video Modal Functions
+    function playVideo(videoUrl, clientName) {
+        const modal = document.getElementById('video-modal');
+        const content = document.getElementById('video-content');
+
+        let playerHtml = '';
+
+        // Check if it's a YouTube URL
+        if (videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be')) {
+            let videoId = '';
+            if (videoUrl.includes('watch?v=')) {
+                videoId = videoUrl.split('watch?v=')[1].split('&')[0];
+            } else if (videoUrl.includes('youtu.be/')) {
+                videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+            } else if (videoUrl.includes('embed/')) {
+                videoId = videoUrl.split('embed/')[1].split('?')[0];
+            }
+
+            playerHtml = `
+                <div class="w-full aspect-video bg-black flex flex-col items-center justify-center relative">
+                    <iframe class="w-full h-full rounded-b-lg absolute inset-0" 
+                        src="https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&rel=0&origin=${window.location.origin}&modestbranding=1" 
+                        title="${clientName} Testimonial" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                    <div class="absolute bottom-4 right-4 z-10 bg-slate-900 bg-opacity-80 px-4 py-2 rounded-full text-xs text-slate-200 backdrop-blur-md flex items-center space-x-3 shadow-lg border border-slate-700 hover:bg-opacity-100 transition-smooth">
+                        <span class="hidden sm:inline">Having trouble playing?</span>
+                        <a href="https://www.youtube.com/watch?v=${videoId}" target="_blank" rel="noopener noreferrer" class="text-primary-400 hover:text-primary-300 underline font-semibold flex items-center">
+                            <span>Watch on YouTube</span>
+                            <svg class="w-3.5 h-3.5 ml-1.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            `;
+        } else {
+            // Treat as direct video file (MP4/WebM)
+            playerHtml = `
+                <div class="w-full bg-black flex items-center justify-center">
+                    <video id="testimonial-video-player" class="w-full max-h-[70vh] rounded-b-lg" controls autoplay playsinline>
+                        <source src="${videoUrl}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            `;
+        }
+
+        content.innerHTML = `
+            <div class="w-full flex flex-col bg-black rounded-lg overflow-hidden shadow-2xl border border-slate-800 max-w-4xl mx-auto">
+                <div class="w-full p-4 bg-primary text-white font-headline font-semibold flex justify-between items-center border-b border-primary-700">
+                    <span>${clientName} - Success Story</span>
+                </div>
+                ${playerHtml}
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+    }
+
+
+    function closeVideo() {
+        const modal = document.getElementById('video-modal');
+        const content = document.getElementById('video-content');
+        modal.classList.add('hidden');
+        // Stop video playback instantly
+        content.innerHTML = '';
+    }
+
+    // Session Type Selection
+    function selectSessionType(type) {
+        const buttons = document.querySelectorAll('.session-type-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('border-primary', 'bg-primary-50');
+            btn.classList.add('border-slate-200');
+        });
+
+        event.target.closest('.session-type-btn').classList.add('border-primary', 'bg-primary-50');
+        event.target.closest('.session-type-btn').classList.remove('border-slate-200');
+
+        // Store selection for potential use
+        localStorage.setItem('selectedSessionType', type);
+    }
+
+    // Close modals when clicking outside
+    document.addEventListener('click', function (event) {
+        const stepModal = document.getElementById('step-modal');
+        const videoModal = document.getElementById('video-modal');
+
+        if (event.target === stepModal) {
+            closeStepDetails();
+        }
+        if (event.target === videoModal) {
+            closeVideo();
+        }
+    });
+
+    // Add scroll effect to header
+    window.addEventListener('scroll', function () {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+            header.classList.add('shadow-strong');
+        } else {
+            header.classList.remove('shadow-strong');
+        }
+    });
+</script>
+{% endblock %}

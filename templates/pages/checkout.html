@@ -1,0 +1,301 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Checkout - {{ package.name|default:"Package Details" }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-surface py-20 relative overflow-hidden">
+    <!-- Decorative Blobs -->
+    <div
+        class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-primary-200 rounded-full blur-3xl opacity-20 pointer-events-none">
+    </div>
+    <div
+        class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-secondary-200 rounded-full blur-3xl opacity-20 pointer-events-none">
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {% if package %}
+        <div
+            class="bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 flex flex-col md:flex-row">
+
+            <!-- Image Section -->
+            <div class="md:w-1/2 relative bg-slate-50 flex items-center justify-center p-8 md:p-12 order-1 md:order-1">
+                <div
+                    class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-lg border-[6px] border-white transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    {% if package.image or package.image_url %}
+                    <img src="{% if package.image %}{{ package.image.url }}{% else %}{{ package.image_url }}{% endif %}"
+                        alt="{{ package.name }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <div class="w-full h-full bg-slate-200 flex items-center justify-center text-slate-400">
+                        No Image
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Decorative Elements -->
+                <div
+                    class="absolute bottom-10 right-10 w-24 h-24 bg-secondary-400 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob">
+                </div>
+                <div
+                    class="absolute top-10 left-10 w-24 h-24 bg-primary-400 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000">
+                </div>
+            </div>
+
+            <!-- Details Section -->
+            <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-between order-2 md:order-2">
+                <div>
+                    <div
+                        class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-primary-800 text-xs font-bold tracking-wide uppercase mb-6 shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary-600 mr-2"></span>
+                        Premium Selection
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-headline font-bold text-primary-900 mb-2 leading-tight">
+                        {{ package.name }}
+                    </h1>
+
+                    {% if package.description %}
+                    <p class="text-lg text-slate-600 mb-4">{{ package.description }}</p>
+                    {% endif %}
+                    <div class="text-3xl font-bold text-secondary-700 mb-6 font-headline" id="unit-price-display"
+                        data-base-price="{{ package.price }}">US${{ package.price|floatformat:0 }}.00</div>
+
+                    <div class="mb-8">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">What's Included</h3>
+                        <ul class="space-y-3 mb-6">
+                            {% for feature in package.features.all %}
+                            <li class="flex items-start">
+                                <span class="bg-success-50 text-success-600 rounded-full p-1 mr-3 flex-shrink-0 mt-0.5">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </span>
+                                <span class="text-slate-600 text-sm font-medium leading-snug">{{ feature.text }}</span>
+                            </li>
+                            {% endfor %}
+
+                            <!-- Standard Guarantees & Extra Benefits -->
+                            <li class="flex items-start">
+                                <span class="bg-primary-50 text-primary-600 rounded-full p-1 mr-3 flex-shrink-0 mt-0.5">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </span>
+                                <span class="text-slate-600 text-sm font-medium leading-snug">Dedicated career
+                                    strategist assigned to your project</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-primary-50 text-primary-600 rounded-full p-1 mr-3 flex-shrink-0 mt-0.5">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </span>
+                                <span class="text-slate-600 text-sm font-medium leading-snug">Actionable feedback &
+                                    unlimited strategy revisions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-primary-50 text-primary-600 rounded-full p-1 mr-3 flex-shrink-0 mt-0.5">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="text-slate-600 text-sm font-medium leading-snug">Optimized for maximum
+                                    recruiter visibility & ATS tracking</span>
+                            </li>
+                        </ul>
+
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Turnaround
+                                    Time</span>
+                                <span class="text-sm font-bold text-primary-900">5-7 Business Days</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Refund
+                                    Policy</span>
+                                <span
+                                    class="text-xs font-bold text-success-600 bg-success-50 px-2 py-0.5 rounded">Satisfaction
+                                    Guaranteed</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Full refund available if you're not completely
+                                satisfied with our services.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <hr class="border-slate-100 mb-6">
+
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-sm font-semibold text-primary-900">Quantity</span>
+                        <div class="flex items-center bg-slate-50 rounded-lg p-1 border border-slate-200">
+                            <button onclick="updateQuantity(-1)"
+                                class="w-8 h-8 flex items-center justify-center rounded-md bg-white text-slate-500 shadow-sm hover:text-primary-700 hover:shadow transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                id="btn-decrease">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4">
+                                    </path>
+                                </svg>
+                            </button>
+                            <input type="number" id="quantity" value="1" min="1"
+                                class="w-12 h-8 text-center text-primary-900 font-bold bg-transparent border-none focus:ring-0 p-0 mx-1 appearance-none"
+                                readonly>
+                            <button onclick="updateQuantity(1)"
+                                class="w-8 h-8 flex items-center justify-center rounded-md bg-white text-slate-500 shadow-sm hover:text-primary-700 hover:shadow transition-all"
+                                id="btn-increase">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4v16m8-8H4"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Checkout Action -->
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-slate-600 font-medium">Subtotal</span>
+                        <span class="text-2xl font-headline font-bold text-primary-900" id="total-price">
+                            US${{ package.price }}.00
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-slate-400 mb-6">Taxes and fees calculated at next step</p>
+
+                    <a href="{% url 'website:contact' %}?service={{ package.name|urlencode }}&price={{ package.price }}&quantity=1"
+                        id="checkout-btn" data-base-url="{% url 'website:contact' %}"
+                        data-service-name="{{ package.name|urlencode }}"
+                        class="w-full bg-primary text-white font-bold text-lg py-4 rounded-xl shadow-lg hover:bg-primary-800 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center group no-underline">
+                        <span>Checkout Now</span>
+                        <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+
+                    <div
+                        class="mt-6 flex justify-center items-center text-slate-400 text-xs font-medium bg-slate-50 py-2 rounded-lg">
+                        <svg class="h-4 w-4 mr-2 text-primary-600" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19.5 3h-15C3.12 3 2 4.12 2 5.5v13C2 19.88 3.12 21 4.5 21h15c1.38 0 2.5-1.12 2.5-2.5v-13C22 4.12 20.88 3 19.5 3zm-15 2h15c.28 0 .5.22.5.5v13c0 .28-.22.5-.5.5h-15c-.28 0-.5-.22-.5-.5v-13c0-.28.22-.5.5-.5z" />
+                            <rect x="8" y="10" width="8" height="4" />
+                        </svg>
+                        Secure payment processing by Square
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-slate-500 text-sm">
+            <p>Need help? <a href="{% url 'website:contact' %}" class="text-primary font-bold hover:underline">Contact
+                    Support</a></p>
+        </div>
+
+        {% else %}
+        <div class="text-center py-32">
+            <h2 class="text-3xl font-bold text-primary-900 mb-4 font-headline">Package Not Found</h2>
+            <p class="text-slate-600 mb-8 max-w-md mx-auto">We couldn't find the package you're looking for. It may have
+                been removed or updated.</p>
+            <a href="{% url 'website:packages' %}"
+                class="px-8 py-3 bg-primary text-white font-bold rounded-xl shadow-lg hover:bg-primary-800 transition-all">Return
+                to Packages</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function updateQuantity(change) {
+        const quantityInput = document.getElementById('quantity');
+        const priceDisplay = document.getElementById('total-price');
+        const unitPriceDisplay = document.getElementById('unit-price-display');
+        const checkoutBtn = document.getElementById('checkout-btn');
+
+        if (!quantityInput || !priceDisplay || !unitPriceDisplay || !checkoutBtn) return;
+
+        let currentQuantity = parseInt(quantityInput.value);
+        let basePrice = parseFloat(unitPriceDisplay.getAttribute('data-base-price'));
+
+        let newQuantity = currentQuantity + change;
+
+        // Ensure quantity doesn't go below 1
+        if (newQuantity < 1) newQuantity = 1;
+
+        // Update input value
+        quantityInput.value = newQuantity;
+
+        // Disable decrease button if quantity is 1
+        const decreaseBtn = document.getElementById('btn-decrease');
+        if (newQuantity <= 1) {
+            decreaseBtn.disabled = true;
+            decreaseBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+            decreaseBtn.disabled = false;
+            decreaseBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Calculate and update total price
+        let totalPrice = basePrice * newQuantity;
+        let formattedTotal = totalPrice.toFixed(2);
+        priceDisplay.innerText = 'US$' + formattedTotal;
+
+        // Update Checkout Button Link
+        const baseUrl = checkoutBtn.getAttribute('data-base-url');
+        const serviceName = checkoutBtn.getAttribute('data-service-name');
+
+        // Construct new URL with updated parameters
+        const newUrl = `${baseUrl}?service=${serviceName}&price=${formattedTotal}&quantity=${newQuantity}`;
+        checkoutBtn.setAttribute('href', newUrl);
+    }
+
+    // Initialize state
+    document.addEventListener('DOMContentLoaded', () => {
+        updateQuantity(0);
+    });
+</script>
+
+<style>
+    @keyframes blob {
+        0% {
+            transform: translate(0px, 0px) scale(1);
+        }
+
+        33% {
+            transform: translate(30px, -50px) scale(1.1);
+        }
+
+        66% {
+            transform: translate(-20px, 20px) scale(0.9);
+        }
+
+        100% {
+            transform: translate(0px, 0px) scale(1);
+        }
+    }
+
+    .animate-blob {
+        animation: blob 7s infinite;
+    }
+
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+
+    /* Remove arrows from number input */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=number] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+</style>
+{% endblock %}

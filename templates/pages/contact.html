@@ -1,0 +1,803 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Contact USAJobsCareer - Schedule Your Free Career Consultation{% endblock %}
+{% block description %}Ready to transform your career? Contact USAJobsCareer for personalized federal and civilian
+career guidance. Schedule your free consultation and take the first step toward your dream job.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-primary-50 to-secondary-100 py-20 lg:py-24 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5" />
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid)" class="text-primary" />
+        </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-headline font-bold text-primary-900 mb-6 leading-tight">
+                Start Your Career
+                <span class="text-gradient-primary">Transformation Today</span>
+            </h1>
+            <p class="text-xl text-text-secondary mb-8 leading-relaxed max-w-4xl mx-auto">
+                Ready to unlock opportunities in federal and civilian markets? Our expert career guidance begins with a
+                personalized consultation designed to understand your unique goals and create your strategic roadmap to
+                success.
+            </p>
+
+            <!-- Response Time Guarantee -->
+            <div class="bg-white rounded-2xl p-8 shadow-strong mb-12 max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-6 items-center">
+                    <div class="text-center">
+                        <div
+                            class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-primary-800 mb-2">24-Hour Response</h3>
+                        <p class="text-text-secondary text-sm">Guaranteed response to all inquiries within one business
+                            day</p>
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-primary-800 mb-2">Free Consultation</h3>
+                        <p class="text-text-secondary text-sm">Complimentary 15-minute strategy session to assess your
+                            needs</p>
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-secondary-700" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-primary-800 mb-2">Confidential</h3>
+                        <p class="text-text-secondary text-sm">Complete privacy protection and secure data handling</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#consultation-form" class="btn-primary text-center">Schedule Free Consultation</a>
+                <a href="#emergency-contact" class="btn-secondary text-center">Emergency Career Guidance</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Primary Contact Form -->
+<section id="consultation-form" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Book Your Strategy Session</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                Tell us about your career goals and current situation. Our expert team will create a personalized
+                consultation plan to address your specific needs and objectives.
+            </p>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-8 shadow-strong">
+            <form id="consultationForm" class="space-y-6" enctype="multipart/form-data">
+                {% csrf_token %}
+                <!-- Personal Information -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Full Name *</label>
+                        <input type="text" name="full_name" required
+                            class="form-input w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-smooth"
+                            placeholder="John Smith">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Email Address *</label>
+                        <input type="email" name="email" required
+                            class="form-input w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-smooth"
+                            placeholder="john.smith@email.com">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-primary mb-2">Phone Number *</label>
+                    <input type="tel" name="phone_number" required
+                        class="form-input w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-smooth"
+                        placeholder="(555) 123-4567">
+                </div>
+
+                <!-- Career Focus -->
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-3">Career Focus *</label>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <label
+                            class="flex items-center p-4 border-2 border-slate-200 rounded-lg cursor-pointer hover:border-primary hover:bg-primary-50 transition-smooth">
+                            <input type="radio" name="career_focus" value="federal"
+                                class="text-primary focus:ring-primary mr-3">
+                            <div>
+                                <div class="font-medium text-primary-800">Federal Career</div>
+                                <div class="text-sm text-text-secondary">USAJOBS, government positions</div>
+                            </div>
+                        </label>
+                        <label
+                            class="flex items-center p-4 border-2 border-slate-200 rounded-lg cursor-pointer hover:border-secondary hover:bg-secondary-50 transition-smooth">
+                            <input type="radio" name="career_focus" value="civilian"
+                                class="text-secondary-700 focus:ring-secondary-700 mr-3">
+                            <div>
+                                <div class="font-medium text-primary-800">Civilian Career</div>
+                                <div class="text-sm text-text-secondary">Corporate, private sector</div>
+                            </div>
+                        </label>
+                        <label
+                            class="flex items-center p-4 border-2 border-slate-200 rounded-lg cursor-pointer hover:border-success-600 hover:bg-success-50 transition-smooth">
+                            <input type="radio" name="career_focus" value="military"
+                                class="text-success-600 focus:ring-success-600 mr-3">
+                            <div>
+                                <div class="font-medium text-primary-800">Military Transition</div>
+                                <div class="text-sm text-text-secondary">Active duty to civilian/federal</div>
+                            </div>
+                        </label>
+                        <label
+                            class="flex items-center p-4 border-2 border-slate-200 rounded-lg cursor-pointer hover:border-indigo-600 hover:bg-indigo-50 transition-smooth">
+                            <input type="radio" name="career_focus" value="executive"
+                                class="text-indigo-600 focus:ring-indigo-600 mr-3">
+                            <div>
+                                <div class="font-medium text-primary-800">Executive Leadership</div>
+                                <div class="text-sm text-text-secondary">SES, C-Suite, Director roles</div>
+                            </div>
+                        </label>
+                        <label
+                            class="flex items-center p-4 border-2 border-slate-200 rounded-lg cursor-pointer hover:border-accent hover:bg-accent-50 transition-smooth sm:col-span-2 lg:col-span-1">
+                            <input type="radio" name="career_focus" value="both"
+                                class="text-accent focus:ring-accent mr-3">
+                            <div>
+                                <div class="font-medium text-primary-800">Both Markets</div>
+                                <div class="text-sm text-text-secondary">Dual-market strategy</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Current Situation -->
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Current Career Situation *</label>
+                    <select name="current_situation" required
+                        class="form-select w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-smooth">
+                        <option value="">Select your current situation</option>
+                        <option value="employed-seeking">Currently employed, seeking advancement</option>
+                        <option value="unemployed">Actively job searching</option>
+                        <option value="military-transition">Military transition to civilian</option>
+                        <option value="federal-transition">Federal to private sector transition</option>
+                        <option value="private-to-federal">Private sector to federal transition</option>
+                        <option value="recent-graduate">Recent graduate entering workforce</option>
+                        <option value="career-change">Complete career change</option>
+                        <option value="executive-level">Executive/C-suite transition</option>
+                    </select>
+                </div>
+
+                <!-- Service Interest -->
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-3">Services of Interest (Select all
+                        that apply)</label>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="services" value="Resume Writing"
+                                class="text-primary focus:ring-primary mr-3">
+                            <span class="text-text-secondary">Resume Writing & Optimization</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="services" value="LinkedIn Optimization"
+                                class="text-primary focus:ring-primary mr-3">
+                            <span class="text-text-secondary">LinkedIn Profile Optimization</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="services" value="Interview Preparation"
+                                class="text-primary focus:ring-primary mr-3">
+                            <span class="text-text-secondary">Interview Preparation</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="services" value="Job Search Strategy"
+                                class="text-primary focus:ring-primary mr-3">
+                            <span class="text-text-secondary">Job Search Strategy</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="services" value="Career Coaching"
+                                class="text-primary focus:ring-primary mr-3">
+                            <span class="text-text-secondary">Career Coaching</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="services" value="Salary Negotiation"
+                                class="text-primary focus:ring-primary mr-3">
+                            <span class="text-text-secondary">Salary Negotiation</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="services" value="Job Placement Service"
+                                class="text-primary focus:ring-primary mr-3">
+                            <span class="text-text-secondary">Job Placement Service</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Resume Upload -->
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Upload Current Resume
+                        (Optional)</label>
+                    <div
+                        class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center hover:border-primary transition-smooth">
+                        <input type="file" name="resume" accept=".pdf,.doc,.docx" class="hidden" id="resume-upload">
+                        <label for="resume-upload" class="cursor-pointer">
+                            <svg class="w-12 h-12 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor"
+                                viewBox="0 0 48 48">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" />
+                            </svg>
+                            <p class="text-slate-600 mb-2">Click to upload or drag and drop</p>
+                            <p class="text-sm text-slate-400">PDF, DOC, or DOCX (max 5MB)</p>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Consultation Preference -->
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Preferred Consultation Time</label>
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs text-text-secondary mb-1">Preferred Date</label>
+                            <input type="date" name="preferred_date"
+                                class="form-input w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-smooth">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-text-secondary mb-1">Preferred Time</label>
+                            <select name="preferred_time"
+                                class="form-select w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-smooth">
+                                <option value="">Select time preference</option>
+                                <option value="morning">Morning (9:00 AM - 12:00 PM EST)</option>
+                                <option value="afternoon">Afternoon (1:00 PM - 5:00 PM EST)</option>
+                                <option value="evening">Evening (6:00 PM - 8:00 PM EST)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Tell Us About Your Career
+                        Goals</label>
+                    <textarea name="message" rows="4"
+                        class="form-textarea w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-smooth"
+                        placeholder="Share your career aspirations, specific challenges, target positions, timeline, or any other relevant information that will help us prepare for your consultation..."></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center pt-10">
+                    <button type="submit" class="btn-primary px-12 py-4 text-lg">
+                        Schedule My Free Consultation
+                    </button>
+                    <p class="text-sm text-text-secondary mt-4">
+                        By submitting this form, you agree to our privacy policy and consent to being contacted by
+                        USAJobsCareer representatives.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information -->
+<section class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Multiple Ways to Connect</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                Choose the contact method that works best for you. Our team is ready to assist with immediate responses
+                and flexible scheduling options.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <!-- Phone Contact -->
+            <div class="bg-white rounded-2xl p-8 shadow-subtle text-center hover:shadow-strong transition-meaningful">
+                <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                    </svg>
+                </div>
+                <h3 class="section-subheader mb-4">Call / WhatsApp Us</h3>
+                <div class="space-y-3">
+                    <div>
+                        <a href="tel:{{ site_config.phone_number }}" class="font-semibold text-primary-800 hover:text-primary transition-smooth text-lg">{{ site_config.phone_number }}</a>
+                        <p class="text-sm text-text-secondary mt-1">Main Line — Career Consultations</p>
+                    </div>
+                </div>
+                <div class="mt-6 text-sm text-text-secondary">
+                    <p class="font-medium mb-2">Business Hours (EST)</p>
+                    <p>Monday – Friday: 9:00 AM – 7:00 PM</p>
+                    <p>Saturday: 10:00 AM – 4:00 PM</p>
+                    <p>Sunday: Closed</p>
+                </div>
+            </div>
+
+            <!-- Email Contact -->
+            <div class="bg-white rounded-2xl p-8 shadow-subtle text-center hover:shadow-strong transition-meaningful">
+                <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-secondary-700" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                    </svg>
+                </div>
+                <h3 class="section-subheader mb-4">Email Us</h3>
+                <div class="space-y-3">
+                    <div>
+                        <a href="mailto:{{ site_config.email_address }}" class="font-semibold text-primary-800 hover:text-primary transition-smooth text-lg">{{ site_config.email_address }}</a>
+                        <p class="text-sm text-text-secondary mt-1">General Inquiries & All Client Support</p>
+                    </div>
+                </div>
+                <div class="mt-6 text-sm text-text-secondary">
+                    <p class="font-medium text-success-600">24-Hour Response Guarantee</p>
+                    <p>All emails receive a response within one business day</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Consultation Form -->
+<section id="emergency-contact" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center px-4 py-2 bg-error-50 border border-error-200 rounded-full text-error-700 font-semibold text-sm mb-6">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                Priority Response
+            </div>
+            <h2 class="section-header">Request Emergency Consultation</h2>
+            <p class="body-large text-text-secondary max-w-2xl mx-auto">
+                Facing an urgent career decision? Share your situation and we'll reach out as soon as possible — same day or next business day.
+            </p>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-8 shadow-strong border border-error-100">
+            <form id="emergencyForm" class="space-y-6">
+                {% csrf_token %}
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Full Name *</label>
+                        <input type="text" name="full_name" required placeholder="Your full name"
+                            class="form-input w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-error-500 focus:border-error-500 transition-smooth">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Email Address *</label>
+                        <input type="email" name="email" required placeholder="your@email.com"
+                            class="form-input w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-error-500 focus:border-error-500 transition-smooth">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Phone Number *</label>
+                        <input type="tel" name="phone_number" required placeholder="(555) 000-0000"
+                            class="form-input w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-error-500 focus:border-error-500 transition-smooth">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">How Urgent Is This? *</label>
+                        <select name="urgency" required
+                            class="form-select w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-error-500 focus:border-error-500 transition-smooth">
+                            <option value="same-day">Same Day — Critical</option>
+                            <option value="next-day" selected>Next Business Day</option>
+                            <option value="this-week">Within This Week</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Career Emergency Summary *</label>
+                    <input type="text" name="career_situation" required
+                        placeholder="e.g. Job offer deadline tomorrow, Unexpected layoff, Interview in 24 hours"
+                        class="form-input w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-error-500 focus:border-error-500 transition-smooth">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Describe Your Situation in Detail *</label>
+                    <textarea name="career_details" rows="5" required
+                        placeholder="Tell us everything — what happened, what decisions you're facing, what your career background is, and what help you need most right now..."
+                        class="form-textarea w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-error-500 focus:border-error-500 transition-smooth"></textarea>
+                </div>
+
+                <div class="text-center pt-2">
+                    <button type="submit" id="emergencySubmitBtn"
+                        class="btn-primary px-12 py-4 text-lg w-full" style="background-color: #dc2626;">
+                        Send Emergency Request
+                    </button>
+                    <p class="text-xs text-text-secondary mt-3">We prioritize urgent requests — you'll hear from us as soon as possible.</p>
+                </div>
+            </form>
+
+            <div id="emergency-success" class="hidden text-center py-8">
+                <div class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-success-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                </div>
+                <h3 class="text-xl font-headline font-bold text-primary-800 mb-2">Request Received!</h3>
+                <p class="text-text-secondary">Your emergency consultation request has been submitted. We will contact you as soon as possible.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Social & Professional Networks -->
+<section class="py-20 bg-surface">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="section-header mb-8">Connect With Us</h2>
+        <p class="body-large text-text-secondary mb-12">
+            Follow us on social media for career tips, industry insights, and success stories from our client community.
+        </p>
+
+        <div class="flex justify-center space-x-8 mb-12">
+            <a href="javascript:void(0)" class="text-primary hover:text-primary-800 transition-smooth">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+            </a>
+            <a href="javascript:void(0)" class="text-primary hover:text-primary-800 transition-smooth">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                </svg>
+            </a>
+            <a href="javascript:void(0)" class="text-primary hover:text-primary-800 transition-smooth">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z" />
+                </svg>
+            </a>
+            <a href="javascript:void(0)" class="text-primary hover:text-primary-800 transition-smooth">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z" />
+                </svg>
+            </a>
+        </div>
+
+        <!-- Trust Reinforcement -->
+        <div class="bg-white rounded-2xl p-8 shadow-subtle">
+            <div class="grid md:grid-cols-3 gap-6 items-center">
+                <div class="text-center">
+                    <svg class="w-12 h-12 text-success-600 mx-auto mb-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <h4 class="font-headline font-semibold text-primary-800 mb-1">Secure & Confidential</h4>
+                    <p class="text-sm text-text-secondary">256-bit SSL encryption & GDPR compliant data protection</p>
+                </div>
+                <div class="text-center">
+                    <svg class="w-12 h-12 text-primary mx-auto mb-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <h4 class="font-headline font-semibold text-primary-800 mb-1">Privacy Guaranteed</h4>
+                    <p class="text-sm text-text-secondary">Your career information remains completely confidential</p>
+                </div>
+                <div class="text-center">
+                    <svg class="w-12 h-12 text-secondary-700 mx-auto mb-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h4 class="font-headline font-semibold text-primary-800 mb-1">No Obligation</h4>
+                    <p class="text-sm text-text-secondary">Free consultation with no pressure or commitments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Confirmation Section -->
+<div id="success-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center">
+        <div class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+            </svg>
+        </div>
+        <h3 class="text-2xl font-headline font-bold text-primary-800 mb-4">Consultation Request Received!</h3>
+        <div class="space-y-4 text-left">
+            <div class="flex items-center text-sm text-success-600">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd" />
+                </svg>
+                Confirmation email sent to your inbox
+            </div>
+            <div class="flex items-center text-sm text-success-600">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd" />
+                </svg>
+                Our team will contact you within 24 hours
+            </div>
+            <div class="flex items-center text-sm text-success-600">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd" />
+                </svg>
+                Free consultation scheduled based on your preferences
+            </div>
+        </div>
+        <button onclick="closeSuccessModal()" class="btn-primary mt-6 w-full">
+            Continue Exploring
+        </button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ block.super }}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const serviceName = urlParams.get('service');
+        const price = urlParams.get('price');
+        const quantity = urlParams.get('quantity');
+
+        if (serviceName) {
+            const messageArea = document.querySelector('textarea[name="message"]');
+            if (messageArea) {
+                let messageText = `I am interested in the "${serviceName}" package`;
+                if (quantity && quantity > 1) {
+                    messageText += ` (Quantity: ${quantity})`;
+                }
+                if (price) {
+                    messageText += ` (Total Price: US$${price})`;
+                }
+                messageText += ".\n\nPlease provide next steps for payment and onboarding.";
+                messageArea.value = messageText;
+            }
+
+            // Auto-check related services based on keywords
+            const checkboxes = document.querySelectorAll('input[name="services"]');
+            checkboxes.forEach(cb => {
+                const val = cb.value.toLowerCase();
+                const name = serviceName.toLowerCase();
+                if (name.includes('resume') && val.includes('resume')) cb.checked = true;
+                if (name.includes('linkedin') && val.includes('linkedin')) cb.checked = true;
+                if (name.includes('coaching') && val.includes('coaching')) cb.checked = true;
+                if (name.includes('interview') && val.includes('interview')) cb.checked = true;
+            });
+        }
+    });
+
+    // Form Validation and Submission
+    document.getElementById('consultationForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        // Basic form validation
+        const requiredFields = this.querySelectorAll('[required]');
+        let isValid = true;
+
+        requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+                field.classList.add('border-error-500');
+                isValid = false;
+            } else {
+                field.classList.remove('border-error-500');
+            }
+        });
+
+        // Check career focus selection
+        const careerFocus = this.querySelector('input[name="career_focus"]:checked');
+        if (!careerFocus) {
+            isValid = false;
+            // Visual feedback for radio buttons - find the parent container
+            const careerFocusContainer = this.querySelector('input[name="career_focus"]').closest('.grid');
+            if (careerFocusContainer) careerFocusContainer.classList.add('border', 'border-error-500', 'p-2', 'rounded-lg');
+        } else {
+            const careerFocusContainer = this.querySelector('input[name="career_focus"]').closest('.grid');
+            if (careerFocusContainer) careerFocusContainer.classList.remove('border', 'border-error-500', 'p-2', 'rounded-lg');
+        }
+
+        if (isValid) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            try {
+                const formData = new FormData(this);
+                const response = await fetch('/api/contact/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Show success modal
+                    showSuccessModal();
+                    // Reset form
+                    this.reset();
+                    // Reset radio button styles
+                    document.querySelectorAll('input[name="career_focus"]').forEach(r => {
+                        r.closest('label').classList.remove('border-primary', 'bg-primary-50', 'border-secondary', 'bg-secondary-50', 'border-accent', 'bg-accent-50');
+                    });
+                } else {
+                    alert('Error: ' + (data.message || 'Something went wrong. Please try again.'));
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('Network error. Please check your connection and try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+        } else {
+            // Show error message
+            alert('Please fill in all required fields and select your career focus.');
+        }
+    });
+
+    // Success Modal Functions
+    function showSuccessModal() {
+        document.getElementById('success-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeSuccessModal() {
+        document.getElementById('success-modal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    // File Upload Handling
+    document.getElementById('resume-upload').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (file) {
+            const fileSize = file.size / 1024 / 1024; // Convert to MB
+            const fileType = file.type;
+
+            if (fileSize > 5) {
+                alert('File size must be less than 5MB');
+                this.value = '';
+                return;
+            }
+
+            if (!['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(fileType)) {
+                alert('Please upload a PDF, DOC, or DOCX file');
+                this.value = '';
+                return;
+            }
+
+            // Update label to show file name
+            const label = this.nextElementSibling.querySelector('p');
+            if (label) {
+                label.textContent = `Selected: ${file.name}`;
+                label.classList.add('text-primary');
+            }
+        }
+    });
+
+    // Career Focus Radio Button Enhancement
+    document.querySelectorAll('input[name="career_focus"]').forEach(radio => {
+        radio.addEventListener('change', function () {
+            // Remove selected styling from all options
+            document.querySelectorAll('input[name="career_focus"]').forEach(r => {
+                r.closest('label').classList.remove(
+                    'border-primary', 'bg-primary-50',
+                    'border-secondary', 'bg-secondary-50',
+                    'border-accent', 'bg-accent-50',
+                    'border-success-600', 'bg-success-50',
+                    'border-indigo-600', 'bg-indigo-50'
+                );
+            });
+
+            // Add selected styling to chosen option
+            if (this.value === 'federal') {
+                this.closest('label').classList.add('border-primary', 'bg-primary-50');
+            } else if (this.value === 'civilian') {
+                this.closest('label').classList.add('border-secondary', 'bg-secondary-50');
+            } else if (this.value === 'both') {
+                this.closest('label').classList.add('border-accent', 'bg-accent-50');
+            } else if (this.value === 'military') {
+                this.closest('label').classList.add('border-success-600', 'bg-success-50');
+            } else if (this.value === 'executive') {
+                this.closest('label').classList.add('border-indigo-600', 'bg-indigo-50');
+            }
+        });
+    });
+
+    // Map and Scheduling Functions (placeholder)
+    function showMap() {
+        // Implementation for interactive map
+        alert('Interactive map with directions would open here');
+    }
+
+    function openScheduler() {
+        // Implementation for calendar scheduler
+        alert('Calendar scheduling interface would open here');
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Add scroll effect to header
+    window.addEventListener('scroll', function () {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+            header.classList.add('shadow-strong');
+        } else {
+            header.classList.remove('shadow-strong');
+        }
+    });
+
+    // Close success modal when clicking outside
+    document.getElementById('success-modal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeSuccessModal();
+        }
+    });
+
+    // Emergency Consultation Form
+    const emergencyForm = document.getElementById('emergencyForm');
+    if (emergencyForm) {
+        emergencyForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('emergencySubmitBtn');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            try {
+                const formData = new FormData(this);
+                const response = await fetch("{% url 'website:emergency_consultation' %}", {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    emergencyForm.classList.add('hidden');
+                    document.getElementById('emergency-success').classList.remove('hidden');
+                } else {
+                    alert(data.message || 'Something went wrong. Please try again.');
+                }
+            } catch (err) {
+                alert('Network error. Please check your connection and try again.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        });
+    }
+</script>
+{% endblock %}

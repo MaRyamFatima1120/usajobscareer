@@ -1,0 +1,504 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Career Advice Hub - Expert Guidance for Federal & Civilian Success | USAJobsCareer{% endblock %}
+{% block description %}Expert career advice for federal and civilian job markets. Get insider tips on USAJOBS
+optimization, resume strategies, interview prep, and career transitions from industry professionals.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-primary-50 to-secondary-100 py-20 lg:py-24 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5" />
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid)" class="text-primary" />
+        </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Hero Content -->
+            <div class="text-center lg:text-left">
+                <h1
+                    class="text-4xl md:text-5xl lg:text-6xl font-headline font-bold text-primary-900 mb-6 leading-tight">
+                    Expert Career
+                    <span class="text-gradient-primary">Guidance</span>
+                    That Works
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 leading-relaxed">
+                    Navigate federal and civilian markets with confidence using insider strategies, proven processes,
+                    and expert insights from industry professionals who understand both worlds.
+                </p>
+
+                <!-- Search Bar -->
+                <div class="bg-white rounded-2xl p-6 shadow-strong mb-8">
+                    <form action="{% url 'website:career_advice' %}" method="GET"
+                        class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1">
+                            <input type="text" name="q" id="search-input" value="{{ career_data.query }}"
+                                placeholder="Search career topics, federal jobs, resume tips..."
+                                class="form-input w-full">
+                        </div>
+                        <button type="submit" class="btn-primary whitespace-nowrap">
+                            <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                            Search
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div class="bg-secondary-50 rounded-2xl p-6 border border-secondary-200">
+                    <h3 class="font-headline font-semibold text-lg text-primary-800 mb-3">Get Weekly Career Insights
+                    </h3>
+                    <p class="text-text-secondary mb-4">Join 15,000+ professionals receiving exclusive federal and
+                        civilian career strategies.</p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="email" placeholder="Enter your email address" class="form-input flex-1">
+                        <button class="btn-secondary whitespace-nowrap">Subscribe Now</button>
+                    </div>
+                    <p class="text-xs text-text-secondary mt-2">No spam. Unsubscribe anytime. Privacy policy protected.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative">
+                <div class="relative z-10">
+                    <img src="https://images.unsplash.com/photo-1714976694756-28bf07af3758?q=80&w=1200&auto=format&fit=crop"
+                        alt="Professional career advisor consulting with client about federal and civilian job opportunities in modern office setting"
+                        class="w-full h-96 lg:h-[500px] object-cover rounded-2xl shadow-strong"
+                        onerror="this.src='https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=2126&auto=format&fit=crop'; this.onerror=null;">
+                </div>
+                <!-- Floating Stats Cards -->
+                <div class="absolute -bottom-6 -left-6 bg-white rounded-lg p-4 shadow-strong">
+                    <div class="text-2xl font-headline font-bold text-primary-800">500+</div>
+                    <div class="text-sm text-text-secondary">Expert Articles</div>
+                </div>
+                <div class="absolute -top-6 -right-6 bg-white rounded-lg p-4 shadow-strong">
+                    <div class="text-2xl font-headline font-bold text-secondary-700">15K+</div>
+                    <div class="text-sm text-text-secondary">Newsletter Subscribers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Articles Carousel -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Trending Career Topics</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                Stay ahead with the latest insights on federal hiring trends, civilian market dynamics, and strategic
+                career advancement techniques.
+            </p>
+        </div>
+
+        <!-- Featured Carousel -->
+        <div class="relative mb-16">
+            <div id="featured-carousel" class="overflow-hidden rounded-2xl">
+                <div class="flex transition-transform duration-500 ease-in-out" id="featured-track">
+                    {% for article in career_data.featured_articles.all %}
+                    <!-- Featured Article {{ forloop.counter }} -->
+                    <div class="w-full flex-shrink-0">
+                        <div
+                            class="grid lg:grid-cols-2 gap-8 items-center bg-gradient-to-r from-blue-50 to-white p-8 lg:p-12">
+                            <div>
+                                <span
+                                    class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium mb-4 inline-block">
+                                    {{ article.category.name }}
+                                </span>
+                                <h3 class="text-2xl lg:text-3xl font-headline font-bold text-primary-900 mb-4">
+                                    {{ article.title }}
+                                </h3>
+                                <p class="text-text-secondary mb-6 leading-relaxed">
+                                    {{ article.excerpt }}
+                                </p>
+                                <div class="flex items-center mb-6">
+                                    {% if article.expert %}
+                                    <img src="{{ article.expert.image.url }}" alt="{{ article.expert.name }}"
+                                        class="w-10 h-10 rounded-full mr-3 object-cover"
+                                        onerror="this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                                    <div>
+                                        <div class="font-headline font-semibold text-primary-800">
+                                            {{ article.expert.name }}
+                                        </div>
+                                        <div class="text-sm text-text-secondary">{{ article.expert.title }}</div>
+                                    </div>
+                                    {% else %}
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary font-semibold mr-3">
+                                        {{ article.author|slice:":1" }}
+                                    </div>
+                                    <div>
+                                        <div class="font-headline font-semibold text-primary-800">{{ article.author }}
+                                        </div>
+                                        <div class="text-sm text-text-secondary">{{ article.author_title }}</div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <a href="{% url 'website:article_detail' article.category.slug article.slug %}"
+                                    class="btn-primary inline-block">Read Full Article</a>
+                            </div>
+                            <div>
+                                <img src="{% if article.image %}{{ article.image.url }}{% endif %}"
+                                    alt="{{ article.title }}" class="w-full h-80 object-cover rounded-xl shadow-strong"
+                                    onerror="this.src='https://images.unsplash.com/photo-1677594333528-d6aabe2ba9e1'; this.onerror=null;">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <button onclick="previousFeatured()"
+                class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-3 shadow-strong hover:bg-slate-50 transition-smooth">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button onclick="nextFeatured()"
+                class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-3 shadow-strong hover:bg-slate-50 transition-smooth">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <!-- Carousel Indicators -->
+            <div class="flex justify-center mt-8 space-x-2">
+                {% for article in career_data.featured_articles.all %}
+                <button onclick="goToFeatured(parseInt(this.getAttribute('data-index')))"
+                    data-index="{{ forloop.counter0 }}"
+                    class="featured-indicator w-3 h-3 rounded-full {% if forloop.first %}bg-primary{% else %}bg-slate-300{% endif %} transition-smooth"></button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Career Advice Categories -->
+<section class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">
+                {% if career_data.query or career_data.active_category %}
+                Search Results
+                {% else %}
+                Browse by Category
+                {% endif %}
+            </h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                {% if career_data.query %}
+                Found articles matching "{{ career_data.query }}"
+                {% if career_data.active_category %} in {{ career_data.active_category.name }}{% endif %}
+                {% elif career_data.active_category %}
+                Articles in {{ career_data.active_category.name }}
+                {% else %}
+                Explore our comprehensive library of career advice articles organized by topic to help you succeed in
+                both federal and civilian job markets.
+                {% endif %}
+            </p>
+
+            <!-- Category Filter Tags -->
+            <div class="flex flex-wrap justify-center gap-2 mt-8">
+                <a href="{% url 'website:career_advice' %}{% if career_data.query %}?q={{ career_data.query }}{% endif %}"
+                    class="px-4 py-2 rounded-full text-sm font-medium transition-smooth {% if not career_data.active_category %}bg-primary text-white{% else %}bg-white text-primary hover:bg-primary-50{% endif %} border border-primary-200">
+                    All Categories
+                </a>
+                {% for category in career_data.categories %}
+                <a href="{% url 'website:career_advice' %}?category={{ category.slug }}{% if career_data.query %}&q={{ career_data.query }}{% endif %}"
+                    class="px-4 py-2 rounded-full text-sm font-medium transition-smooth {% if career_data.active_category.slug == category.slug %}bg-primary text-white{% else %}bg-white text-primary hover:bg-primary-50{% endif %} border border-primary-200">
+                    {{ category.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if career_data.search_results != None %}
+        <!-- Search/Filtered Results Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for article in career_data.search_results %}
+            <article class="card-elevated hover:shadow-strong transition-meaningful group overflow-hidden">
+                <a href="{% url 'website:article_detail' article.category.slug article.slug %}" class="block">
+                    <div class="relative overflow-hidden bg-slate-100 aspect-video">
+                        <img src="{% if article.image %}{{ article.image.url }}{% endif %}" alt="{{ article.title }}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.src='https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=600&auto=format&fit=crop'; this.onerror=null;">
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="bg-primary-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase shadow-lg">
+                                {{ article.category.name }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4
+                            class="font-headline font-semibold text-lg text-primary-900 mb-3 group-hover:text-primary transition-smooth leading-tight">
+                            {{ article.title }}
+                        </h4>
+                        <p class="text-text-secondary text-sm mb-4 leading-relaxed line-clamp-3">
+                            {{ article.excerpt }}
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100 mt-auto">
+                            <span class="text-xs text-text-secondary">{{ article.read_time }}</span>
+                            <span class="text-primary font-bold text-sm">Read More →</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+            {% empty %}
+            <div class="col-span-full py-20 text-center">
+                <div class="bg-white rounded-2xl p-12 shadow-subtle border border-slate-100 max-w-lg mx-auto">
+                    <svg class="w-16 h-16 text-slate-300 mx-auto mb-6" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <h3 class="text-2xl font-headline font-bold text-primary-900 mb-2">No results found</h3>
+                    <p class="text-text-secondary mb-8">We couldn't find any articles matching your search criteria. Try
+                        using different keywords or exploring another category.</p>
+                    <a href="{% url 'website:career_advice' %}" class="btn-primary">Clear All Filters</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Categories Grid (Default View) -->
+        <div class="space-y-16">
+            {% for category in career_data.categories %}
+            <div class="category-section" id="{{ category.slug }}">
+                <!-- Category Header -->
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="section-header text-2xl">{{ category.name }}</h3>
+                    <a href="{% url 'website:category_articles' category.slug %}"
+                        class="text-primary hover:text-primary-800 font-medium transition-smooth flex items-center gap-2">
+                        View All →
+                    </a>
+                </div>
+
+                <!-- Articles Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {% for article in category.articles.all %}
+                    <article class="card-elevated hover:shadow-strong transition-meaningful group overflow-hidden">
+                        <a href="{% url 'website:article_detail' category.slug article.slug %}" class="block">
+                            <!-- Article Image -->
+                            <div class="relative overflow-hidden bg-slate-100 aspect-[4/3]">
+                                <img src="{% if article.image %}{{ article.image.url }}{% endif %}"
+                                    alt="{{ article.title }}"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    onerror="this.src='https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=600&auto=format&fit=crop'; this.onerror=null;">
+                            </div>
+
+                            <!-- Article Content -->
+                            <div class="p-6 flex flex-col h-full">
+                                <div class="flex-1">
+                                    <h4
+                                        class="font-headline font-semibold text-lg text-primary-900 mb-3 group-hover:text-primary transition-smooth leading-tight">
+                                        {{ article.title }}
+                                    </h4>
+                                    <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                                        {{ article.excerpt }}
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+                                    <span class="text-xs text-text-secondary">{{ article.read_time }}</span>
+                                    <span
+                                        class="text-primary hover:text-primary-800 font-medium text-sm transition-smooth">
+                                        Read →
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Expert Team Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Meet Our Career Experts</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                Our team of certified career strategists brings decades of combined experience in federal and civilian
+                markets to guide your success.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for expert in career_data.experts %}
+            <div class="card-elevated text-center hover:shadow-strong transition-meaningful">
+                <div class="mb-6">
+                    <img src="{{ expert.image.url }}"
+                        alt="Professional headshot of {{ expert.name }}, {{ expert.title }} specializing in {{ expert.specialty }}"
+                        class="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+                        onerror="this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                    <h3 class="section-subheader text-lg">{{ expert.name }}</h3>
+                    <p class="text-secondary-700 font-medium mb-2">{{ expert.title }}</p>
+                    <p class="text-sm text-text-secondary">{{ expert.specialty }}</p>
+                </div>
+                <p class="text-text-secondary mb-6 leading-relaxed">
+                    {{ expert.bio }}
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    {% for tag in expert.tags %}
+                    <span class="bg-primary-100 text-primary px-3 py-1 rounded-full text-xs">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-10">
+                <p class="text-text-secondary">Expert profiles will appear here soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-primary to-primary-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-headline font-bold text-white mb-6">
+            Ready to Accelerate Your Career?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8 leading-relaxed">
+            Get personalized guidance from our expert team. Schedule your free consultation and discover how our proven
+            strategies can transform your career trajectory.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <a href="{% url 'website:contact' %}"
+                class="bg-white text-primary px-8 py-4 rounded-lg font-headline font-semibold hover:bg-slate-50 transition-smooth shadow-strong">
+                Schedule Free Consultation
+            </a>
+            <a href="{% url 'website:resume_services' %}"
+                class="border-2 border-white text-white px-8 py-4 rounded-lg font-headline font-semibold hover:bg-white hover:text-primary transition-smooth">
+                Explore Our Services
+            </a>
+        </div>
+
+        <div class="flex items-center justify-center text-primary-200 text-sm">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                    clip-rule="evenodd" />
+            </svg>
+            100% Confidential • Expert Guidance • Proven Results
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+{{ block.super }}
+<script>
+    // Featured Articles Carousel
+    let currentFeatured = 0;
+    const totalFeatured = parseInt("{{ career_data.featured_articles.count }}") || 0;
+
+    function updateFeaturedCarousel() {
+        const track = document.getElementById('featured-track');
+        if (!track) return;
+        const indicators = document.querySelectorAll('.featured-indicator');
+
+        track.style.transform = `translateX(-${currentFeatured * 100}%)`;
+
+        indicators.forEach((indicator, index) => {
+            if (index === currentFeatured) {
+                indicator.classList.remove('bg-slate-300');
+                indicator.classList.add('bg-primary');
+            } else {
+                indicator.classList.remove('bg-primary');
+                indicator.classList.add('bg-slate-300');
+            }
+        });
+    }
+
+    function nextFeatured() {
+        if (totalFeatured <= 1) return;
+        currentFeatured = (currentFeatured + 1) % totalFeatured;
+        updateFeaturedCarousel();
+    }
+
+    function previousFeatured() {
+        if (totalFeatured <= 1) return;
+        currentFeatured = (currentFeatured - 1 + totalFeatured) % totalFeatured;
+        updateFeaturedCarousel();
+    }
+
+    function goToFeatured(index) {
+        currentFeatured = index;
+        updateFeaturedCarousel();
+    }
+
+    // Auto-advance featured carousel
+    if (totalFeatured > 1) {
+        setInterval(nextFeatured, 6000);
+    }
+
+    // Newsletter subscription
+    document.addEventListener('DOMContentLoaded', function () {
+        const newsletterInputs = document.querySelectorAll('input[type="email"]');
+        newsletterInputs.forEach(input => {
+            const form = input.closest('.flex');
+            if (form) {
+                const button = form.querySelector('button');
+                if (button) {
+                    button.addEventListener('click', async function (e) {
+                        e.preventDefault();
+                        const email = input.value;
+                        if (!email || !email.includes('@')) {
+                            alert('Please enter a valid email address.');
+                            return;
+                        }
+
+                        button.disabled = true;
+                        button.textContent = 'Subscribing...';
+
+                        try {
+                            const response = await fetch('{% url "website:newsletter_subscribe" %}', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': '{{ csrf_token }}'
+                                },
+                                body: JSON.stringify({ email: email })
+                            });
+
+                            const data = await response.json();
+                            if (response.ok) {
+                                alert(data.message);
+                                input.value = '';
+                            } else {
+                                alert(data.message || 'Something went wrong. Please try again.');
+                            }
+                        } catch (error) {
+                            console.error('Newsletter error:', error);
+                            alert('Failed to connect to the server. Please check your connection.');
+                        } finally {
+                            button.disabled = false;
+                            button.textContent = 'Subscribe Now';
+                        }
+                    });
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

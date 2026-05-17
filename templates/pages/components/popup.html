@@ -1,0 +1,277 @@
+{% if active_popup %}
+<!-- Full-Page / Tall Advertisement Popup -->
+<div id="site-popup-overlay" class="site-popup-overlay" style="display: none;">
+    <div id="site-popup-content" class="site-popup-content {% if not active_popup.image %}text-only{% endif %}">
+
+        {% if active_popup.image and not active_popup.title and not active_popup.description %}
+        <!-- MODE 1: TALL FULL-IMAGE FLYER -->
+        <div class="relative max-w-xl mx-auto">
+            <!-- Close Button for Flyer -->
+            <button id="close-popup-flyer" class="site-popup-close flyer-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="22" height="22">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <a href="{{ active_popup.button_link|default:'#' }}" class="block">
+                <img src="{{ active_popup.image.url }}" alt="Advertisement" class="site-popup-img tall-flyer">
+            </a>
+        </div>
+        {% else %}
+        <!-- MODE 2 & 3: LARGE BRANDED CARD -->
+        <div class="site-popup-card large-mode">
+            <!-- Premium Close Button Inside Card -->
+            <button id="close-popup-card" class="site-popup-close card-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="22" height="22">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            {% if active_popup.image %}
+            <div class="site-popup-header-img tall">
+                <img src="{{ active_popup.image.url }}" alt="Offer Image">
+            </div>
+            {% endif %}
+
+            <div class="site-popup-body large-padding">
+                {% if active_popup.title %}
+                <h2 class="site-popup-title large-text">{{ active_popup.title }}</h2>
+                {% endif %}
+
+                {% if active_popup.description %}
+                <div class="site-popup-desc large-wrap">{{ active_popup.description|linebreaks }}</div>
+                {% endif %}
+
+                <div class="mt-8">
+                    <a href="{{ active_popup.button_link|default:'#' }}" class="site-popup-btn premium-btn">
+                        {{ active_popup.button_text|default:"GET STARTED NOW" }}
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div id="popup-config" data-delay="{{ active_popup.delay_seconds|default:0 }}"
+    data-pin="{{ active_popup.id|default:'default' }}" style="display:none;"></div>
+
+<style>
+    .site-popup-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(15, 23, 42, 0.75) !important;
+        display: none;
+        align-items: center !important;
+        justify-content: center !important;
+        z-index: 999999 !important;
+        opacity: 0;
+        transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        backdrop-filter: blur(8px);
+        padding: 20px;
+    }
+
+    .site-popup-content {
+        position: relative !important;
+        max-width: 620px;
+        width: 100%;
+        transform: scale(0.95) translateY(20px);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .site-popup-card.large-mode {
+        position: relative;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.05);
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .site-popup-close {
+        position: absolute !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 50% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        z-index: 50 !important;
+        transition: all 0.2s ease !important;
+        border: none !important;
+    }
+
+    .site-popup-close.card-close {
+        top: 20px !important;
+        right: 20px !important;
+        background: rgba(255, 255, 255, 0.85) !important;
+        color: #1e293b !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+        backdrop-filter: blur(4px);
+    }
+
+    .site-popup-close.card-close:hover {
+        background: #ffffff !important;
+        color: #ef4444 !important;
+        transform: scale(1.08);
+    }
+
+    .site-popup-close.flyer-close {
+        top: -15px !important;
+        right: -15px !important;
+        background: #ffffff !important;
+        color: #1e293b !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+        border: 2px solid #e2e8f0 !important;
+    }
+
+    .site-popup-close.flyer-close:hover {
+        color: #ef4444 !important;
+        transform: scale(1.08);
+    }
+
+    .site-popup-img.tall-flyer {
+        width: 100%;
+        height: auto;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 20px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    }
+
+    .site-popup-header-img.tall {
+        height: 220px;
+        background: #1B365D;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .site-popup-header-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .site-popup-body.large-padding {
+        padding: 36px 48px;
+        text-align: center;
+        overflow-y: auto;
+    }
+
+    /* Customize scrollbar for mobile screens if content overflows */
+    .site-popup-body.large-padding::-webkit-scrollbar {
+        width: 6px;
+    }
+    .site-popup-body.large-padding::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+    .site-popup-body.large-padding::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+    }
+
+    .site-popup-title.large-text {
+        color: #1B365D;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+    }
+
+    .site-popup-desc.large-wrap {
+        color: #475569;
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+
+    .site-popup-btn.premium-btn {
+        display: inline-block;
+        background: #1B365D;
+        color: white;
+        padding: 14px 36px;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(27, 54, 93, 0.25);
+    }
+
+    .site-popup-btn.premium-btn:hover {
+        background: #152a4a;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(27, 54, 93, 0.35);
+    }
+</style>
+
+<script>
+    (function () {
+        const initPopup = () => {
+            console.log("USAJobsCareer: Initializing Popup...");
+            const config = document.getElementById('popup-config');
+            const overlay = document.getElementById('site-popup-overlay');
+            const content = document.getElementById('site-popup-content');
+            const closeBtnCard = document.getElementById('close-popup-card');
+            const closeBtnFlyer = document.getElementById('close-popup-flyer');
+
+            if (!overlay || !content) {
+                console.error("USAJobsCareer: Elements not found");
+                return;
+            }
+
+            const pin = config.getAttribute('data-pin') || 'default';
+            const sessionKey = 'site_ad_seen_' + pin;
+
+            if (sessionStorage.getItem(sessionKey)) {
+                console.log("USAJobsCareer: Ad already seen in this session.");
+                return;
+            }
+
+            const delay = (parseInt(config.getAttribute('data-delay')) || 0) * 1000;
+
+            setTimeout(() => {
+                overlay.style.display = 'flex';
+                // Trigger reflow
+                overlay.offsetHeight;
+                overlay.style.opacity = '1';
+                content.style.transform = 'scale(1) translateY(0)';
+                document.body.style.overflow = 'hidden';
+
+                // Mark as seen in session
+                sessionStorage.setItem(sessionKey, 'true');
+            }, delay);
+
+            function hidePopup() {
+                overlay.style.opacity = '0';
+                content.style.transform = 'scale(0.95) translateY(20px)';
+                sessionStorage.setItem(sessionKey, 'true');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    document.body.style.overflow = '';
+                }, 400);
+            }
+
+            if (closeBtnCard) closeBtnCard.onclick = hidePopup;
+            if (closeBtnFlyer) closeBtnFlyer.onclick = hidePopup;
+            overlay.onclick = (e) => { if (e.target === overlay) hidePopup(); };
+
+            // Hide popup immediately when CTA button or link is clicked
+            const ctaButtons = content.querySelectorAll('.site-popup-btn, .site-popup-link, a');
+            ctaButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    hidePopup();
+                });
+            });
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initPopup);
+        } else {
+            initPopup();
+        }
+    })();
+</script>
+{% endif %}

@@ -1,0 +1,555 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}About USAJobsCareer - Your Trusted Federal & Civilian Career Authority{% endblock %}
+{% block description %}Discover USAJobsCareer's story, expertise, and proven track record in federal and civilian career
+services. Learn why we're the definitive bridge between government and private sector
+opportunities.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-primary-50 to-secondary-100 py-20 lg:py-24 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5" />
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid)" class="text-primary" />
+        </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-headline font-bold text-primary-900 mb-6 leading-tight">
+                Your Trusted
+                <span class="text-gradient-primary">Career Authority</span>
+            </h1>
+            <p class="text-xl text-text-secondary mb-8 leading-relaxed max-w-4xl mx-auto">
+                For over a decade, USAJobsCareer has been the definitive bridge between government and private sector
+                opportunities, establishing authority and credibility through proven expertise in dual-market career
+                navigation.
+            </p>
+
+            <!-- Mission Statement -->
+            <div class="bg-white rounded-2xl p-8 shadow-strong mb-12 max-w-4xl mx-auto">
+                <div class="flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-secondary mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h3 class="text-2xl font-headline font-bold text-primary-800">Our Mission</h3>
+                </div>
+                <p class="text-lg text-text-secondary leading-relaxed">
+                    To empower professionals with strategic career guidance that unlocks previously inaccessible
+                    opportunities in both federal and civilian markets, delivering personalized results through proven
+                    processes and unmatched expertise.
+                </p>
+            </div>
+
+            <!-- Years of Experience Highlight -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+                <div class="text-center">
+                    <div class="text-4xl font-headline font-bold text-primary-800 mb-2">12+</div>
+                    <div class="text-text-secondary">Years of Excellence</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-headline font-bold text-secondary-700 mb-2">5,000+</div>
+                    <div class="text-text-secondary">Lives Transformed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-headline font-bold text-accent-600 mb-2">95%</div>
+                    <div class="text-text-secondary">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<!-- Professional Expertise Statement -->
+<section class="py-20 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-on-scroll">
+        <div class="max-w-4xl mx-auto">
+            <div class="w-16 h-1.5 bg-secondary mx-auto mb-10 rounded-full"></div>
+
+            <h2 class="text-2xl md:text-4xl font-headline font-bold text-primary-900 leading-tight">
+                Our certified professionals combine decades of experience in
+                <span class="text-secondary-600">federal HR</span>,
+                corporate recruitment, and career coaching to deliver
+                <span class="text-secondary-600">unmatched expertise</span>
+                in dual-market navigation.
+            </h2>
+
+            <div class="mt-10 flex justify-center space-x-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-200"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-400"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Dashboard -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Proven Track Record</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                Our success metrics speak to the transformative impact of our strategic approach across both federal and
+                civilian career markets.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+            <div class="text-center p-6 bg-primary-50 rounded-2xl">
+                <div class="text-4xl font-headline font-bold text-primary-800 mb-2" data-counter="5000">0</div>
+                <div class="text-text-secondary font-medium">Successful Placements</div>
+                <div class="text-sm text-text-secondary mt-1">Since 2012</div>
+            </div>
+            <div class="text-center p-6 bg-secondary-50 rounded-2xl">
+                <div class="text-4xl font-headline font-bold text-secondary-700 mb-2" data-counter="95">0</div>
+                <div class="text-text-secondary font-medium">Interview Success Rate</div>
+                <div class="text-sm text-text-secondary mt-1">Above industry average</div>
+            </div>
+            <div class="text-center p-6 bg-accent-50 rounded-2xl">
+                <div class="text-4xl font-headline font-bold text-accent-600 mb-2">$<span data-counter="22000">0</span>
+                </div>
+                <div class="text-text-secondary font-medium">Average Salary Increase</div>
+                <div class="text-sm text-text-secondary mt-1">Career advancement</div>
+            </div>
+            <div class="text-center p-6 bg-success-50 rounded-2xl">
+                <div class="text-4xl font-headline font-bold text-success-600 mb-2" data-counter="28">0</div>
+                <div class="text-text-secondary font-medium">Days to Job Offer</div>
+                <div class="text-sm text-text-secondary mt-1">Average timeline</div>
+            </div>
+        </div>
+
+        <!-- Achievement Breakdown -->
+        <div class="grid lg:grid-cols-2 gap-12">
+            <div class="bg-surface rounded-2xl p-8">
+                <h3 class="text-xl font-headline font-bold text-primary-800 mb-6">Federal Sector Achievements</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-text-secondary">USAJOBS Application Success</span>
+                        <span class="font-semibold text-primary-800">92%</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-text-secondary">Security Clearance Approvals</span>
+                        <span class="font-semibold text-primary-800">98%</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-text-secondary">Federal Grade Advancements</span>
+                        <span class="font-semibold text-primary-800">2.3 avg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-surface rounded-2xl p-8">
+                <h3 class="text-xl font-headline font-bold text-secondary-700 mb-6">Civilian Sector Achievements</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-text-secondary">Corporate Interview Rate</span>
+                        <span class="font-semibold text-secondary-700">89%</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-text-secondary">Executive Placements</span>
+                        <span class="font-semibold text-secondary-700">750+</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-text-secondary">Career Level Jumps</span>
+                        <span class="font-semibold text-secondary-700">1.8 avg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-surface">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Frequently Asked Questions</h2>
+            <p class="body-large text-text-secondary">
+                Get answers to common questions about our services, processes, and success guarantees.
+            </p>
+        </div>
+
+        <div class="space-y-8">
+            <!-- FAQ Item 1 -->
+            <div class="bg-white rounded-2xl shadow-subtle">
+                <button class="w-full px-8 py-6 text-left hover:bg-slate-50 transition-smooth rounded-2xl"
+                    onclick="toggleFAQ(1)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline font-semibold text-primary-800">What makes USAJobsCareer different from
+                            other resume services?</h3>
+                        <svg class="w-6 h-6 text-text-secondary transform transition-transform" id="faq-icon-1"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </button>
+                <div class="px-8 pb-6 hidden" id="faq-content-1">
+                    <p class="text-text-secondary leading-relaxed">
+                        We're the only service specializing in dual-market navigation. Our team includes former federal
+                        HR directors and Fortune 500 recruiters, giving us unique insights into both sectors. We don't
+                        just write resumes—we provide comprehensive career strategy for federal and civilian
+                        opportunities.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="bg-white rounded-2xl shadow-subtle">
+                <button class="w-full px-8 py-6 text-left hover:bg-slate-50 transition-smooth rounded-2xl"
+                    onclick="toggleFAQ(2)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline font-semibold text-primary-800">How long does the job placement process
+                            typically take?</h3>
+                        <svg class="w-6 h-6 text-text-secondary transform transition-transform" id="faq-icon-2"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </button>
+                <div class="px-8 pb-6 hidden" id="faq-content-2">
+                    <p class="text-text-secondary leading-relaxed">
+                        Our clients typically receive job offers within 28 days on average. However, timelines vary
+                        based on security clearance requirements, career level, and market conditions. Federal positions
+                        may take 45-90 days due to government hiring processes, while civilian roles often move faster.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="bg-white rounded-2xl shadow-subtle">
+                <button class="w-full px-8 py-6 text-left hover:bg-slate-50 transition-smooth rounded-2xl"
+                    onclick="toggleFAQ(3)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline font-semibold text-primary-800">Do you offer any success guarantees or
+                            money-back policies?</h3>
+                        <svg class="w-6 h-6 text-text-secondary transform transition-transform" id="faq-icon-3"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </button>
+                <div class="px-8 pb-6 hidden" id="faq-content-3">
+                    <p class="text-text-secondary leading-relaxed">
+                        We offer a 95% interview guarantee on our premium packages. If you don't receive interview
+                        requests within 60 days of completing our process, we'll provide additional consultation at no
+                        charge. Our confidence stems from our 95% historical success rate and proven methodologies.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="bg-white rounded-2xl shadow-subtle">
+                <button class="w-full px-8 py-6 text-left hover:bg-slate-50 transition-smooth rounded-2xl"
+                    onclick="toggleFAQ(4)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline font-semibold text-primary-800">What are your pricing tiers and what's
+                            included in each package?</h3>
+                        <svg class="w-6 h-6 text-text-secondary transform transition-transform" id="faq-icon-4"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </button>
+                <div class="px-8 pb-6 hidden" id="faq-content-4">
+                    <p class="text-text-secondary leading-relaxed">
+                        We offer three tiers: Essential ($299) includes resume optimization, Professional ($599) adds
+                        cover letter and LinkedIn profile, and Executive ($999) includes full career strategy and
+                        interview coaching. All packages include unlimited revisions and 90-day support. Federal
+                        applications require specialized formatting, which is included in all packages.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="bg-white rounded-2xl shadow-subtle">
+                <button class="w-full px-8 py-6 text-left hover:bg-slate-50 transition-smooth rounded-2xl"
+                    onclick="toggleFAQ(5)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline font-semibold text-primary-800">Can you help with security clearance
+                            requirements and processes?</h3>
+                        <svg class="w-6 h-6 text-text-secondary transform transition-transform" id="faq-icon-5"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </button>
+                <div class="px-8 pb-6 hidden" id="faq-content-5">
+                    <p class="text-text-secondary leading-relaxed">
+                        Yes, our team includes former security professionals who understand clearance processes. We help
+                        prepare SF-86 forms, provide guidance on potential issues, and position your background
+                        favorably. We have a 98% clearance approval rate and can advise on interim clearance strategies
+                        while applications are processed.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Testimonials -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="section-header">Client Success Transformations</h2>
+            <p class="body-large text-text-secondary max-w-3xl mx-auto">
+                Detailed success stories showcasing real career progressions, salary increases, and life-changing
+                placements across federal and civilian sectors.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Transformation Story 1 -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful cursor-pointer transform hover:-translate-y-1"
+                onclick="openTestimonialModal(1)">
+                <div class="p-8">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1662104935786-d2cb6ce587d8?q=80&w=100&auto=format&fit=crop"
+                            alt="Professional headshot of Michael Chen who successfully transitioned from private sector to federal employment"
+                            class="w-16 h-16 rounded-full mr-4 object-cover"
+                            onerror="this.src='https://images.pixabay.com/photo/2016/11/29/09/38/adult-1868750_1280.jpg'; this.onerror=null;">
+                        <div>
+                            <h3 class="font-headline font-semibold text-primary-800">Michael Chen</h3>
+                            <p class="text-text-secondary">IT Specialist → Department of Defense</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-error-50 rounded-lg p-3 text-center">
+                            <div class="text-sm text-error-600 font-medium">Before</div>
+                            <div class="text-lg font-bold text-error-700">$65K</div>
+                        </div>
+                        <div class="bg-success-50 rounded-lg p-3 text-center">
+                            <div class="text-sm text-success-600 font-medium">After</div>
+                            <div class="text-lg font-bold text-success-700">$95K</div>
+                        </div>
+                    </div>
+                    <blockquote class="text-text-secondary mb-4 italic">
+                        "From zero federal responses to three job offers in six weeks. The transformation was
+                        incredible."
+                    </blockquote>
+                    <div class="flex items-center text-primary font-medium">
+                        <span>Read Full Story</span>
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transformation Story 2 -->
+            <div class="card-elevated hover:shadow-strong transition-meaningful cursor-pointer transform hover:-translate-y-1"
+                onclick="openTestimonialModal(2)">
+                <div class="p-8">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1650811204675-5009c24bd722?q=80&w=100&auto=format&fit=crop"
+                            alt="Professional headshot of Colonel Sarah Martinez who transitioned from military to executive civilian role"
+                            class="w-16 h-16 rounded-full mr-4 object-cover"
+                            onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=1974&auto=format&fit=crop'; this.onerror=null;">
+                        <div>
+                            <h3 class="font-headline font-semibold text-primary-800">Colonel Sarah Martinez</h3>
+                            <p class="text-text-secondary">Military → Fortune 500 Executive</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-error-50 rounded-lg p-3 text-center">
+                            <div class="text-sm text-error-600 font-medium">Before</div>
+                            <div class="text-lg font-bold text-error-700">$85K</div>
+                        </div>
+                        <div class="bg-success-50 rounded-lg p-3 text-center">
+                            <div class="text-sm text-success-600 font-medium">After</div>
+                            <div class="text-lg font-bold text-success-700">$145K</div>
+                        </div>
+                    </div>
+                    <blockquote class="text-text-secondary mb-4 italic">
+                        "The strategic positioning approach translated my military experience into corporate value."
+                    </blockquote>
+                    <div class="flex items-center text-secondary-700 font-medium">
+                        <span>Read Full Story</span>
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Professional Referral Section -->
+<section class="py-16 bg-slate-50 border-y border-slate-100 mb-20">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h3 class="text-2xl md:text-3xl font-headline font-bold text-primary-900 mb-4">Refer a Colleague</h3>
+        <p class="text-lg text-text-secondary mb-10 max-w-2xl mx-auto">
+            Know someone who could benefit from our dual-market expertise? Help them take the next step in their career
+            by sharing USAJobsCareer.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <!-- LinkedIn Share -->
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri|urlencode }}"
+                target="_blank"
+                class="flex items-center px-6 py-3 bg-white border border-slate-200 rounded-xl hover:shadow-md hover:border-primary/30 transition-all text-sm font-bold text-primary-700 group">
+                <svg class="w-5 h-5 mr-3 text-[#0077b5]" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+                Share on LinkedIn
+            </a>
+
+            <!-- WhatsApp Share -->
+            <a href="https://api.whatsapp.com/send?text=I thought you might be interested in USAJobsCareer's federal and civilian career services: {{ request.build_absolute_uri|urlencode }}"
+                target="_blank"
+                class="flex items-center px-6 py-3 bg-white border border-slate-200 rounded-xl hover:shadow-md hover:border-success-500/30 transition-all text-sm font-bold text-success-700 group">
+                <svg class="w-5 h-5 mr-3 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Share on WhatsApp
+            </a>
+
+            <!-- Copy Link -->
+            <button onclick="copyReferralLink()"
+                class="flex items-center px-6 py-3 bg-white border border-slate-200 rounded-xl hover:shadow-md hover:border-slate-400/30 transition-all text-sm font-bold text-slate-700 group relative">
+                <svg class="w-5 h-5 mr-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                Copy Direct Link
+                <span id="copy-toast"
+                    class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-white text-xs py-1 px-3 rounded opacity-0 transition-opacity pointer-events-none">Copied!</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-primary to-primary-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-headline font-bold text-white mb-6">
+            Ready to Experience the USAJobsCareer Difference?
+        </h2>
+        <p class="text-xl text-primary-100 mb-8 leading-relaxed">
+            Join thousands of professionals who've trusted us to navigate their career transformation. Your strategic
+            advantage in both federal and civilian markets starts with a single conversation.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <a href="{% url 'website:contact' %}"
+                class="bg-white text-primary px-8 py-4 rounded-lg font-headline font-semibold hover:bg-slate-50 transition-smooth shadow-strong">
+                Schedule Your Free Consultation
+            </a>
+            <a href="{% url 'website:career_advice' %}"
+                class="border-2 border-white text-white px-8 py-4 rounded-lg font-headline font-semibold hover:bg-white hover:text-primary transition-smooth">
+                Explore Career Resources
+            </a>
+        </div>
+
+        <div class="flex items-center justify-center text-primary-200 text-sm">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                    clip-rule="evenodd" />
+            </svg>
+            Confidential • Results Guaranteed • 12+ Years of Excellence
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+{{ block.super }}
+<script>
+    // FAQ Toggle
+    function toggleFAQ(index) {
+        const content = document.getElementById(`faq-content-${index}`);
+        const icon = document.getElementById(`faq-icon-${index}`);
+
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+    }
+
+    // Counter Animation
+    function animateCounters() {
+        const counters = document.querySelectorAll('[data-counter]');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-counter'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    counter.textContent = Math.floor(current).toLocaleString();
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = target.toLocaleString();
+                }
+            };
+
+            updateCounter();
+        });
+    }
+
+    // Intersection Observer for Counters
+    const counterSection = document.querySelector('[data-counter]').closest('section');
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    if (counterSection) {
+        counterObserver.observe(counterSection);
+    }
+
+    // Testimonial Modal (placeholder)
+    function openTestimonialModal(testimonialId) {
+        // Implementation for detailed testimonial modal
+        console.log(`Opening testimonial ${testimonialId}`);
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Copy Referral Link
+    function copyReferralLink() {
+        const url = window.location.origin;
+        navigator.clipboard.writeText(url).then(() => {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.replace('opacity-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.replace('opacity-100', 'opacity-0');
+            }, 2000);
+        });
+    }
+</script>
+{% endblock %}
